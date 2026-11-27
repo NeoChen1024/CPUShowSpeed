@@ -175,6 +175,30 @@ Transport retries wait `2 * n` seconds while
 releasing the inference slot. Empty responses, token-limit truncation, repeated
 output and invalid layouts cannot be published as successful pages.
 
+Both backends stream each response. `--request-timeout` bounds the whole
+response, not one read. Every 512 received characters, the shared check
+`runaway` in `ocr_backends.py` asks whether the text already ends in a run that
+no page can hold. Such a run is one unit repeated 150 times and at least 1,000
+characters long. For a unit that is not a table row or list item, 8 repeats and
+at least 4,000 characters are enough. If the check matches, the client closes the
+connection, which makes the server stop the generation. Before that, it closes
+the SDK's chain of stream generators on the event loop. Left to the garbage
+collector in a worker thread, that chain crashed Python 3.12 with SIGSEGV on
+2026-11-27. The page is retried at
+once with the next temperature, and its retry reason is `repeated output,
+stopped while streaming`. A stream that ends without a finish reason is a
+transport error. A loop that the check misses still runs to the token limit.
+A finished response is still judged by the adapter's `has_repeat`. The
+completion token count comes from the final usage chunk; it is null for a
+stopped loop. The thresholds come from the WholeInOne-Agent converter, which
+measured paragraph loops of 293 to 945 characters on Chandra.
+
+Before streaming, a looping page generated to the token limit. On 2026-11-27, a
+run of KS10 manuals with 64 pages in flight retried 18 of 440 pages: 12 requests
+exceeded the 600-second timeout, and 11 responses were truncated at the token limit.
+With streaming, the next 100 pages of the same run (mostly schematics) had 12 loops
+stopped while streaming, no timeout and no truncation.
+
 On 2026-09-28, all 2,213 watchlist raw pages produced identical conversion hashes
 and repetition decisions before/after replacement, using a fixed blank raster
 and mocked crop storage to compare block structure, tables and crop geometry.

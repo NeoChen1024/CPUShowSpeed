@@ -16,6 +16,7 @@ from cpushowspeed.documents import infinity
 from cpushowspeed.documents.inventory import open_inventory
 from cpushowspeed.documents.ocr import PagePayload, _convert_page, _prepare_page, _request, _run_ocr, _stage_path
 from PIL import Image
+from test_ocr_stream import FakeStream, chunk, usage_chunk
 
 
 class InfinityTests(unittest.TestCase):
@@ -71,11 +72,8 @@ class InfinityTests(unittest.TestCase):
         self.assertFalse(infinity.has_repeat('[{"text":"hello"}]'))
 
     def test_request_uses_infinity_protocol(self):
-        create = AsyncMock(
-            return_value=SimpleNamespace(
-                choices=[SimpleNamespace(message=SimpleNamespace(content="[]"), finish_reason="stop")], usage=None
-            )
-        )
+        stream = FakeStream([chunk("[]", "stop"), usage_chunk(0)])
+        create = AsyncMock(return_value=stream)
         client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
         payload = PagePayload(None, 1, b"", base64.b64encode(b"png").decode(), 1, 1)
         self.assertEqual(asyncio.run(_request(client, infinity.MODEL, payload, 30, "infinity")), ("[]", 0, "stop", None))

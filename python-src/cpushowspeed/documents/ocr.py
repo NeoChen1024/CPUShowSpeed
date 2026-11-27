@@ -27,7 +27,15 @@ import pypdfium2 as pdfium
 import pypdfium2.raw as pdfium_c
 from cpushowspeed.documents import ocr_settings
 from cpushowspeed.documents.inventory import DEFAULT_DATABASE, open_inventory
-from cpushowspeed.documents.ocr_backends import BACKENDS, LayoutError, compatible_settings, detect_backend, get_backend, sampling
+from cpushowspeed.documents.ocr_backends import (
+    BACKENDS,
+    LayoutError,
+    compatible_settings,
+    detect_backend,
+    get_backend,
+    runaway,
+    sampling,
+)
 from cpushowspeed.documents.rich_table import TableConversionError, convert_rich_table
 from openai import AsyncOpenAI
 from PIL import Image
@@ -36,6 +44,10 @@ from rich.progress import BarColumn, MofNCompleteColumn, Progress, SpinnerColumn
 from rich.text import Text
 
 RENDER_RESERVATION = 16 * 1024 * 1024
+# A streamed response is checked for a loop each time this many characters have arrived.
+LOOP_CHECK_CHARS = 512
+# The finish reason of a response whose generation was stopped because it already ended in a loop.
+FINISH_LOOP = "loop"
 CONSOLE = Console(file=sys.stderr)
 
 
@@ -261,7 +273,7 @@ class PagePayload:
     reasons: list[str] = field(default_factory=list)
     ready_at: float = 0.0
     last_raw: str = ""
-    last_tokens: int = 0
+    last_tokens: int | None = 0
     last_finish_reason: str | None = None
 
     @property
@@ -301,28 +313,68 @@ def _init_image_catalog(pool: Path) -> sqlite3.Connection:
 
 async def _request(
     client: AsyncOpenAI, model: str, payload: PagePayload, timeout: float, backend: str = "chandra"
-) -> tuple[str, int, str | None, str | None]:
+) -> tuple[str, int | None, str | None, str | None]:
+    """Stream one page's response, stopping its generation as soon as it ends in a loop.
+
+    Returns the text, the completion token count (``None`` when the server did not report it), the finish reason
+    (``FINISH_LOOP`` for a stopped loop), and an error that needs a delayed retry. ``timeout`` bounds the whole response.
+    """
     adapter = get_backend(backend)
+    raw = ""
+    tokens = None
+    finish = None
     try:
-        response = await client.chat.completions.create(
-            model=model,
-            messages=[
-                {
-                    "role": "user",
-                    "content": [
-                        {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{payload.request_b64}"}},
-                        {"type": "text", "text": adapter.PROMPT},
-                    ],
-                }
-            ],
-            max_tokens=adapter.MAX_TOKENS,
-            **sampling(backend, payload.attempts),
-            timeout=timeout,
-        )
-        choice = response.choices[0]
-        return choice.message.content or "", response.usage.completion_tokens if response.usage else 0, choice.finish_reason, None
+        async with asyncio.timeout(timeout):
+            stream = await client.chat.completions.create(
+                model=model,
+                messages=[
+                    {
+                        "role": "user",
+                        "content": [
+                            {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{payload.request_b64}"}},
+                            {"type": "text", "text": adapter.PROMPT},
+                        ],
+                    }
+                ],
+                max_tokens=adapter.MAX_TOKENS,
+                **sampling(backend, payload.attempts),
+                stream=True,
+                stream_options={"include_usage": True},
+                timeout=timeout,
+            )
+            # Leaving this block closes the connection, which makes the server stop generating.
+            async with stream:
+                try:
+                    checked = 0
+                    while True:
+                        try:
+                            chunk = await anext(stream)
+                        except StopAsyncIteration:
+                            break
+                        if chunk.usage:
+                            tokens = chunk.usage.completion_tokens
+                        if not chunk.choices:
+                            continue
+                        choice = chunk.choices[0]
+                        raw += choice.delta.content or ""
+                        finish = choice.finish_reason or finish
+                        if len(raw) - checked >= LOOP_CHECK_CHARS:
+                            checked = len(raw)
+                            if runaway(raw):
+                                return raw, tokens, FINISH_LOOP, None
+                finally:
+                    # The SDK's chain of async generators holds the stream in a reference cycle. Left suspended, it is freed
+                    # by the garbage collector in whatever thread runs it; collected in a worker thread, the generators
+                    # were closed concurrently ("async generator already executing") and Python 3.12 crashed in
+                    # gen_close (2026-11-27). Close the chain here, on the event loop, before the connection.
+                    await stream._iterator.aclose()
+    except TimeoutError:
+        return raw, tokens, None, f"TimeoutError: response not finished in {timeout:g} s"
     except Exception as exc:
-        return "", 0, None, f"{type(exc).__name__}: {exc}"[:500]
+        return raw, tokens, None, f"{type(exc).__name__}: {exc}"[:500]
+    if finish is None:
+        return raw, tokens, None, "stream ended without a finish reason"
+    return raw, tokens, finish, None
 
 
 def _failure_record(page: int, reason: str, payload: PagePayload | None = None) -> tuple[dict, dict]:
@@ -343,7 +395,7 @@ def _failure_record(page: int, reason: str, payload: PagePayload | None = None) 
 
 
 def _prepare_page(
-    payload: PagePayload, raw: str, tokens: int, finish_reason: str | None, pool: Path, backend: str = "chandra"
+    payload: PagePayload, raw: str, tokens: int | None, finish_reason: str | None, pool: Path, backend: str = "chandra"
 ) -> tuple[dict, dict, list[dict]]:
     docir, chunks, assets = _convert_page(raw, payload.full_png, payload.page, pool, backend)
     record = {
@@ -681,6 +733,8 @@ async def _run_ocr(
                             payload.last_tokens = tokens
                             payload.last_finish_reason = finish_reason
                             reason = error
+                            if not reason and finish_reason == FINISH_LOOP:
+                                reason = "repeated output, stopped while streaming"
                             if not reason and finish_reason == "length":
                                 reason = "output truncated at max tokens"
                             if not reason and not raw.strip():
