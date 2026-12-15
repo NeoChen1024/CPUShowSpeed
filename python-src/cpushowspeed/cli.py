@@ -25,7 +25,7 @@ from cpushowspeed.spec.chain_cli import chain
 from cpushowspeed.spec.collect import spec
 from cpushowspeed.spec.cpu92_rate import cpu92_rate_parse_command
 from cpushowspeed.spec.field_audit import audit_fields, fetch_resources
-from cpushowspeed.spec.hardware_audit import audit_hardware
+from cpushowspeed.spec.hardware_audit import audit_candidates, audit_hardware
 from cpushowspeed.timeline.build import timeline_command
 
 
@@ -53,6 +53,7 @@ cli.add_command(data)
 spec.add_command(audit_fields)
 spec.add_command(fetch_resources)
 spec.add_command(audit_hardware)
+spec.add_command(audit_candidates)
 cli.add_command(spec)
 cli.add_command(spec89)
 cli.add_command(chain)

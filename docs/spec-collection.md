@@ -129,3 +129,10 @@ and writes per-generation/track missing-field counts to `hardware-coverage.csv`.
 The table retains cache strings, raw and normalized memory, chips/cores/threads,
 clock/turbo fields, OS/compiler/compiler category, pointer size, parallelization,
 and base/peak runtime copy or thread ranges. It does not change any fit inputs.
+
+`uv run cpushowspeed spec audit-candidates` joins the automatic non-hardware-near
+pair exports from `data/derived/spec/fitting/` with that detail table and writes
+`candidate-pair-details.csv` and `candidate-summary.csv` under
+`data/derived/spec/hardware-audit/`. It classifies clock, memory, core/thread
+and processor-identity differences, compares cache strings and memory
+slots/speed, and flags memory-capacity-only candidates for review.
