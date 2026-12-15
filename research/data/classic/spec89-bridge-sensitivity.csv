@@ -1,0 +1,12 @@
+cohort,description,rows,models,bridge_factor,ci95_low,ci95_high,delta_factor_vs_baseline,uses_baseline,uses_hp700_brief,uses_dec_n3909,note
+baseline_existing_bridge,Existing 17-row SPEC89 bridge table (15 model centers).,17,15,0.960386630,0.943052877,0.979110175,0.000000000,true,false,false,Production baseline; not modified by this audit.
+baseline_plus_hp700_brief_all,Baseline plus 8 matched HP 700 Performance Brief source-paired rows.,25,21,0.944023641,0.928023592,0.961614065,-0.016362989,true,true,false,Two HP models duplicate baseline models; model centers use median of rows.
+baseline_plus_hp700_brief_new_models,Baseline plus the 6 HP brief models absent from the baseline bridge.,23,21,0.944528696,0.928441104,0.961914999,-0.015857934,true,true,false,Excludes HP 9000/710 and HP 9000/750 duplicates.
+baseline_plus_dec_n3909_all,Baseline plus 5 DEC N3909 SPECint92 cross-source rows matched to snapshot SPECint89.,22,19,0.967360622,0.951975991,0.984021413,0.006973992,true,false,true,DECstation 5000/240 repeats the baseline pair; four models are new.
+baseline_plus_dec_n3909_new_models,Baseline plus the 4 new DEC N3909 models.,21,19,0.967360622,0.951975991,0.984021413,0.006973992,true,false,true,Excludes baseline DECstation 5000/240 duplicate.
+baseline_plus_all_recovered,Baseline plus 8 matched HP brief rows and 5 DEC N3909 rows.,30,25,0.951842595,0.936280991,0.968941366,-0.008544035,true,true,true,"All recoverable source-matched candidate rows, including duplicate model rows."
+baseline_plus_new_models_only,Baseline plus 6 new HP models and 4 new DEC models.,27,25,0.952270337,0.936741551,0.969150186,-0.008116293,true,true,true,Excludes models already in the baseline bridge.
+baseline_replace_hp_duplicates_with_brief,Baseline with HP 710/750 baseline rows removed and replaced by HP brief rows.,23,21,0.943518857,0.927252149,0.961163631,-0.016867773,true,true,false,Tests replacing the older HP baseline pairs with the 1992 HP brief pairs.
+hp700_brief_only,8 matched HP 700 Performance Brief source-paired rows only.,8,8,0.905235431,0.896147180,0.913674159,-0.055151199,false,true,false,New-source cohort without the original bridge.
+dec_n3909_only,5 DEC N3909 cross-source DECstation pairs only.,5,5,0.990853188,0.974422953,1.007201850,0.030466558,false,false,true,New-source cohort without the original bridge.
+recovered_only_combined,8 HP brief rows plus 5 DEC N3909 rows only.,13,13,0.937253000,0.915131077,0.961900373,-0.023133630,false,true,true,New-source cohort without the original bridge.

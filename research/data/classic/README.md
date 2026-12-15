@@ -46,6 +46,17 @@ coefficient uncertainty only; these rows are not historical rate measurements.
 The compact estimate table omits bulk raw provenance, retaining stable source
 record IDs and URLs. See [interpretation and reproduction](../../spec89.md).
 
+## SPEC89 speed-bridge candidate review
+
+`spec89-bridge-review.csv` and `spec89-bridge-sensitivity.csv` are outputs of
+`cpushowspeed spec89 audit-bridge`. They preserve the 33 candidate review rows
+(existing bridge rows, HP 700 Performance Brief pairs, DEC N3909 cross-source
+DECstation pairs, and the held-out HP 9000/720 Netlib conflict) and the
+source-cohort sensitivity factors. The production SPEC89 bridge is not changed
+by this audit; the HP brief and DEC N3909 cohorts disagree enough that
+configuration review is required first. See
+[the bridge candidate review](../../spec89.md#bridge-candidate-review-2026-12-16).
+
 ## Sparse per-benchmark network
 
 `network-coefficients.csv`, `network-summary.csv`, `network-frequency-checks.csv`

@@ -17,6 +17,12 @@ owning document as work lands; remove superseded items.
       candidates.
 - [x] Build the local SPEC89/92 system, hardware-field and bridge-candidate
       backlog with `cpushowspeed spec89 audit-backlog`.
+- [x] Review recovered SPEC89→SPEC92 bridge candidates and run source-cohort
+      sensitivity with `cpushowspeed spec89 audit-bridge`; keep the production
+      bridge unchanged pending configuration review.
+- [ ] Resolve HP 700 brief and DEC N3909 candidate run configurations
+      (compiler, OS and test setup) before deciding whether to broaden or refit
+      the SPEC89→SPEC92 bridge factor.
 - [x] Extract the recovered HP 700 Performance Brief (G05) system and
       configuration tables into `research/data/spec/cpu92-hp700-brief-1992-systems.csv`
       and consume them in the backlog audit.

@@ -156,3 +156,9 @@ missing-hardware-field flags, source-paired bridge rows, additional bridge
 candidates, SPECint89 targets lacking SPEC92 evidence and existing gap/lead
 lists under `data/derived/spec89/backlog/`. The command does not fetch or
 admit new sources.
+
+`uv run cpushowspeed spec89 audit-bridge` reviews recovered SPECint89/SPECint92
+bridge candidates and runs source-cohort sensitivity, writing
+`data/derived/spec89/bridge-review/` and the compact research outputs
+`research/data/classic/spec89-bridge-review.csv` and
+`spec89-bridge-sensitivity.csv`. It does not alter the production bridge factor.

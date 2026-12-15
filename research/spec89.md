@@ -185,7 +185,9 @@ saved 1992-05-22 Usenet message
 34–42; the [*Microprocessor Report* comparison](https://www.cecs.uci.edu/~papers/mpr/MPR/ARTICLES/061203.pdf),
 PDF page 3, Table 1, discusses why the two suites' ratings differ. Outside the
 table, six resolved systems (DECstation 5000/20, /25, /125, /133, /240 and HP
-9000/720) have both scores; they are recorded in the audit, not used.
+9000/720) have both scores; they are recorded in the audit and reviewed in
+[Bridge candidate review (2026-12-16)](#bridge-candidate-review-2026-12-16),
+not used in the production bridge.
 
 | Edge | Role | Systems / source rows | Multiplier | Factor CI95 | LOMO model-center P95 |
 | --- | --- | ---: | ---: | --- | ---: |
@@ -204,12 +206,50 @@ near 1 shows that the two quantities nearly agree there; by the 2026-10-03
 decision rate is never chained into a speed estimate.
 
 Name joins between the bridge rows and the Netlib CPU92 reports found no exact
-matches: names change, and Netlib begins in 1993 while many bridge rows cite
-1992 material. Row `B012` cites the
+same-configuration matches: names change, and Netlib begins in 1993 while many
+bridge rows cite 1992 material. A recovered HP 9000/720 alias match has a
+later-era HP C A.10.11 Netlib record (SPECint92 51.6 base / 64.0 peak) against
+the 1992 HP brief's A.09.19 result (38.5), so it is held out as a software-era
+conflict; row `B012` cites the
 [DEC Alpha server brief](https://web-docs.gsi.de/~kraemer/COLLECTION/DEC/alpha-axp-server.pdf)
 for a DEC 7000/610 with a 182 MHz 21064, while Netlib's
 [DEC 7000 Model 610 disclosure](https://www.netlib.org/performance/html/spec.deoi761.cint92.12_93.notes.html)
 reports 200 MHz: a shared family is not the same tested setup.
+
+### Bridge candidate review (2026-12-16)
+
+`cpushowspeed spec89 audit-bridge` reviews recovered bridge candidates without
+changing the production bridge. It writes
+[spec89-bridge-review.csv](data/classic/spec89-bridge-review.csv) and
+[spec89-bridge-sensitivity.csv](data/classic/spec89-bridge-sensitivity.csv).
+
+The review has 33 rows: 17 existing bridge rows, 10 HP 700 Performance Brief
+rows (8 match SPEC89 snapshot systems; HP 9000/715/33s and 715/50s do not),
+5 DEC N3909 SPECint92 observations matched to snapshot SPECint89 systems, and
+one held-out Netlib CPU92 speed candidate (HP 9000/720). Recovered hardware
+configuration is complete in-source for the HP brief rows, cross-document for
+six DEC/Netlib rows, and available only as a same-model later recovered table
+for three existing baseline rows (HP 9000/710, HP 9000/750, DECstation
+5000/240); 14 existing baseline rows still lack recovered hardware fields.
+
+| Sensitivity cohort | Models | Factor | CI95 | Delta |
+| --- | ---: | ---: | --- | ---: |
+| Existing baseline | 15 | 0.960386630 | 0.943052877–0.979110175 | 0 |
+| Baseline + HP 700 brief (8) | 21 | 0.944023641 | 0.928023592–0.961614065 | -0.016362989 |
+| Baseline + DEC N3909 (5) | 19 | 0.967360622 | 0.951975991–0.984021413 | +0.006973992 |
+| Baseline + all recovered (13) | 25 | 0.951842595 | 0.936280991–0.968941366 | -0.008544035 |
+| HP 700 brief only | 8 | 0.905235431 | 0.896147180–0.913674159 | -0.055151199 |
+| DEC N3909 only | 5 | 0.990853188 | 0.974422953–1.007201850 | +0.030466558 |
+| Recovered combined only | 13 | 0.937253000 | 0.915131077–0.961900373 | -0.023133630 |
+
+The HP brief is a manufacturer brief (HP-UX 9.0, later compiler versions) and
+its source-paired ratios are much lower than the DEC N3909 cross-source
+DECstation ratios; the spread between these cohorts is larger than the
+baseline CI width. The DEC N3909 scores lack run compiler/config details, and
+the HP 9000/720 Netlib CPU92 record uses a later-era compiler (HP C A.10.11 vs
+A.09.19 in the 1992 brief) with a different SPECint92 value. The production
+bridge therefore remains unchanged at **0.9603866**; resolution of these
+configuration differences is required before adding rows or refitting.
 
 ## Joint model experiment
 
