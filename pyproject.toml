@@ -1,15 +1,36 @@
 [project]
 name = "cpushowspeed"
-version = "0.0.0a0"
+version = "0.1.0"
 description = "Research tools for historical CPU performance data"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
+authors = [
+    { name = "Neo Chen" },
+]
+keywords = ["CPU", "benchmarks", "SPEC", "VAX", "historical performance"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering",
+]
 dynamic = ["dependencies"]
+
+[project.urls]
+Homepage = "https://github.com/NeoChen1024/CPUShowSpeed"
+Repository = "https://github.com/NeoChen1024/CPUShowSpeed"
+Issues = "https://github.com/NeoChen1024/CPUShowSpeed/issues"
 
 [project.scripts]
 cpushowspeed = "cpushowspeed.cli:cli"
 
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.dynamic]

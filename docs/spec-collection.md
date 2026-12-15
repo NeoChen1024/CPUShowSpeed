@@ -104,7 +104,7 @@ and uncertainty scope before propagating the draws.
 
 ## SPEC95/CPU2000 overlap-loss audit
 
-`uv run --no-sync cpushowspeed chain audit-cpu95-cpu2000 --fetch-review` reproduces
+`uv run cpushowspeed chain audit-cpu95-cpu2000 --fetch-review` reproduces
 the [SPEC95/CPU2000 overlap-loss audit](../research/spec-sources.md#cpu95cpu2000-overlap-audit).
 It exports candidate aliases, RAM/resource ablations and source-field checks
 without changing production matches or coefficients. Omit `--fetch-review`

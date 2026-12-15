@@ -66,7 +66,7 @@ silently dropping uncertainty or guessing column order. To generate it using
 the locally prepared experiment inputs:
 
 ```sh
-uv run --no-sync cpushowspeed classic network-fit
+uv run cpushowspeed classic network-fit
 ```
 
 All 63 nonempty subsets are exercised by tests. Additional tests check family

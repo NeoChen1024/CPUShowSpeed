@@ -1,5 +1,6 @@
 click>=8
 blake3>=1.0
+numpy>=1.26
 pypdfium2>=5.0
 rich>=13
 humanize>=4

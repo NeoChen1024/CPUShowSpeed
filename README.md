@@ -56,13 +56,13 @@ maps every research document.
 ## Quick start
 
 Requires Python 3.11+ and [uv](https://docs.astral.sh/uv/). `requirements.txt`
-is the single dependency list.
+is the single dependency list, and `uv.lock` pins the resolved environment.
 
 ```sh
-uv venv .venv
-uv pip install --python .venv/bin/python -e .
-uv run --no-sync cpushowspeed --help
-uv run --no-sync cpushowspeed research validate
+uv sync
+uv run cpushowspeed --help
+uv run cpushowspeed research validate
+uv run python -m unittest discover -s tests
 ```
 
 Raw documents and derived datasets (`data/raw/`, `data/derived/`) are generated
@@ -71,7 +71,7 @@ initialize the submodules once, then run the export and serve it over HTTP:
 
 ```sh
 git submodule update --init
-uv run --no-sync cpushowspeed plot timeline
+uv run cpushowspeed plot timeline
 ```
 
 No npm build is required. The timeline's **Calculator** tab converts a SPEC score

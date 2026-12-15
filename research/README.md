@@ -124,8 +124,8 @@ prediction error.
 After adding a metric, data source or analysis, update the registry, then run:
 
 ```sh
-uv run --no-sync cpushowspeed research validate
-uv run --no-sync cpushowspeed research render
+uv run cpushowspeed research validate
+uv run cpushowspeed research render
 ```
 
 Validation checks IDs, references, dependency cycles, registered document

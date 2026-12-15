@@ -31,7 +31,7 @@ Chandra. A PDF's embedded OCR text is not treated as verified evidence.
 Run it from the repository's uv-managed `.venv`:
 
 ```sh
-uv pip install --python .venv/bin/python -e .
+uv sync
 .venv/bin/cpushowspeed documents inventory \
   --root /path/to/bitsavers/pdf \
   --database data/derived/documents/inventory.sqlite \
