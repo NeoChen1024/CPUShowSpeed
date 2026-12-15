@@ -19,6 +19,8 @@ from cpushowspeed.calibration_stats import absolute_error_percent, quantile
 from cpushowspeed.spec.execution_policy import agreement
 
 BASE_URL = "https://www.spec.org"
+HARDWARE_TIERS = frozenset({"hardware_near", "hardware_near_memory_capacity"})
+DEFAULT_ELIGIBLE_TIERS = frozenset({"reviewed_detail", *HARDWARE_TIERS})
 INTERVAL_FIELDS = ("confidence_level", "bootstrap_replicates", "bootstrap_seed", "bootstrap_unit", "quantile_method")
 INTERVAL_METADATA = dict(zip(INTERVAL_FIELDS, (0.95, 10000, 892026, "processor_configuration", "linear")))
 
@@ -328,7 +330,7 @@ def _processor_family(key: str) -> str:
 
 
 def ratio_statistics(rows: list[dict[str, object]], mode: str, eligible_tiers: set[str] | None = None) -> dict[str, object] | None:
-    tiers = eligible_tiers if eligible_tiers is not None else {"reviewed_detail", "hardware_near"}
+    tiers = eligible_tiers if eligible_tiers is not None else DEFAULT_ELIGIBLE_TIERS
     selected = [row for row in rows if row["match_tier"] in tiers and row[f"{mode}_ratio"] != ""]
     systems: dict[tuple[str, str, int, float], list[dict[str, object]]] = defaultdict(list)
     for row in selected:

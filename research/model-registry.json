@@ -598,7 +598,7 @@
       "kind": "snapshot",
       "owner": "research/spec-chains.md",
       "optional": false,
-      "lineage": "Automatic hardware_near SPEC92–2026 integer-speed pairs from the schema database"
+      "lineage": "Automatic hardware-tier SPEC92–2026 integer-speed pairs from the schema database"
     }
   ],
   "models": [

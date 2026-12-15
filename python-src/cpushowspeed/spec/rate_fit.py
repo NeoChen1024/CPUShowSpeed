@@ -11,11 +11,18 @@ from pathlib import Path
 import click
 from cpushowspeed.database.curated_tables import DATABASE
 from cpushowspeed.database.observation_store import connect, inputs_digest, spec_results
-from cpushowspeed.spec.result_pairing import INTERVAL_FIELDS, PAIR_FIELDS, Result, automatic_pairs, ratio_statistics
+from cpushowspeed.spec.result_pairing import (
+    HARDWARE_TIERS,
+    INTERVAL_FIELDS,
+    PAIR_FIELDS,
+    Result,
+    automatic_pairs,
+    ratio_statistics,
+)
 
 GENERATIONS = ("cpu95", "cpu2000", "cpu2006", "cpu2017", "cpu2026")
 MODES = ("base", "peak")
-METHOD_VERSION = "integer-rate-fit-v5-resolved-identity"
+METHOD_VERSION = "integer-rate-fit-v6-memory-capacity"
 POINT_FIELDS = (
     "mode",
     "old_generation",
@@ -74,7 +81,7 @@ def _fit_edges(results: dict[str, list[Result]]) -> tuple[list[dict[str, object]
         pairs.extend(cohort)
         edge = {"old_generation": old, "new_generation": new}
         for mode in MODES:
-            edge["strict", mode] = ratio_statistics(cohort, mode, {"hardware_near"})
+            edge["strict", mode] = ratio_statistics(cohort, mode, HARDWARE_TIERS)
         edges.append(edge)
     pairs.sort(key=lambda row: (str(row["old_generation"]), str(row["old_result_id"]), str(row["new_result_id"])))
     return pairs, edges
@@ -104,7 +111,7 @@ def analyze_rate_generations(database: Path, output_dir: Path, research_dir: Pat
                     "old_generation": old,
                     "new_generation": new,
                     "candidate_pairings": len(candidates),
-                    "hardware_near_pairings": sum(row["match_tier"] == "hardware_near" for row in candidates),
+                    "hardware_pairings": sum(row["match_tier"] in HARDWARE_TIERS for row in candidates),
                     "base": ratio_statistics(candidates, "base"),
                     "peak": ratio_statistics(candidates, "peak"),
                 }

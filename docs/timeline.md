@@ -303,10 +303,12 @@ on by default; single mix ratings (■) are optional. Route checkboxes
 default on for every route. A status line in **Filters** counts model estimates beside
 reported rows, which they are correlated with rather than independent of.
 
-There is one cross-generation policy, `hardware_near` over resolved identity, so
-records carry no per-policy variants and the page has no matching selector
-(Strict / RAM + aliases / CPU + clock were removed with the name-matched
-experiments). SPEC speed record IDs are `spec:{generation}:speed:{result}:{mode}`.
+There is one cross-generation policy over resolved identity: `hardware_near` plus
+`hardware_near_memory_capacity` (same CPU, clock, chips, cores/threads, cache and
+DIMM slots/speed/rank, with only memory capacity differing). Records carry no
+per-policy variants and the page has no matching selector (Strict / RAM + aliases
+/ CPU + clock were removed with the name-matched experiments). SPEC speed record
+IDs are `spec:{generation}:speed:{result}:{mode}`.
 Mix record IDs are the database result IDs
 (`mix:longbottom-cpumix:…`); combined rows append `:combined`.
 

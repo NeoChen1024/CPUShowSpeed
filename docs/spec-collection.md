@@ -130,16 +130,16 @@ The table retains cache strings, raw and normalized memory, chips/cores/threads,
 clock/turbo fields, OS/compiler/compiler category, pointer size, parallelization,
 and base/peak runtime copy or thread ranges. It does not change any fit inputs.
 
-`uv run cpushowspeed spec audit-candidates` joins the automatic non-hardware-near
+`uv run cpushowspeed spec audit-candidates` joins the automatic non-hardware-tier
 pair exports from `data/derived/spec/fitting/` with that detail table and writes
 `candidate-pair-details.csv` and `candidate-summary.csv` under
 `data/derived/spec/hardware-audit/`. It classifies clock, memory, core/thread
 and processor-identity differences, compares cache strings and memory
 slots/speed, and flags memory-capacity-only candidates for review.
 
-`uv run cpushowspeed chain audit-memory-capacity` compares the existing
-`hardware_near` fits with fits that also admit
-`hardware_near_memory_capacity` pairs (same CPU, clock, chips, cores, threads,
-cache, DIMM slots/speed/rank; only memory capacity differs). It writes edge and
-conditional-chain comparison tables under `data/derived/spec/memory-capacity/`
-without changing the production factors.
+Production rate and speed fits admit `hardware_near_memory_capacity` alongside
+`hardware_near` for pairs with the same CPU, clock, chips, cores/threads, cache
+and DIMM slots/speed/rank where only memory capacity differs. The
+`uv run cpushowspeed chain audit-memory-capacity` command compares that policy
+with a `hardware_near`-only baseline and writes edge and conditional-chain
+comparison tables under `data/derived/spec/memory-capacity/`.

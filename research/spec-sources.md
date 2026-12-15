@@ -288,4 +288,6 @@ clock, chip count and memory; the other is the SGI NC record
 ([checks](data/spec/95-2000-audit/disclosure-checks.csv)). Reproduce with
 `chain audit-cpu95-cpu2000 [--fetch-review]` and `spec verify --generation cpu95
 --generation cpu2000`. The rate chain now pairs over resolved identity (which
-absorbs the naming differences above) and still requires equal RAM.
+absorbs the naming differences above); equal RAM is required for `hardware_near`,
+while `hardware_near_memory_capacity` admits capacity differences only when
+cache, DIMM slots/speed and rank also agree.

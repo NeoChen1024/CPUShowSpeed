@@ -13,6 +13,7 @@ from cpushowspeed.research_io import write_csv
 from cpushowspeed.spec.collect import GENERATIONS
 from cpushowspeed.spec.execution_resources import integer, load_disclosure
 from cpushowspeed.spec.result_pairing import (
+    HARDWARE_TIERS,
     cache_signature,
     clock_mhz,
     disclosure_url,
@@ -389,7 +390,7 @@ def build_candidate_audit(pair_dir, hardware_details, output_dir):
             continue
         with path.open(newline="", encoding="utf-8") as stream:
             for row in csv.DictReader(stream):
-                if row.get("match_tier") == "hardware_near":
+                if row.get("match_tier") in HARDWARE_TIERS:
                     continue
                 old = details.get((row["old_generation"], track, row["old_source_url"]))
                 new = details.get((row["new_generation"], track, row["new_source_url"]))

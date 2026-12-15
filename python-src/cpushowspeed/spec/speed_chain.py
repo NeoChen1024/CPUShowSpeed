@@ -29,9 +29,15 @@ from cpushowspeed.database.curated_tables import DATABASE
 from cpushowspeed.database.observation_store import MODES, connect, inputs_digest, spec_results
 from cpushowspeed.research_io import code_hashes
 from cpushowspeed.spec.rate_chain import config_key, configuration_logs
-from cpushowspeed.spec.result_pairing import INTERVAL_FIELDS, PAIR_FIELDS, automatic_pairs, ratio_statistics
+from cpushowspeed.spec.result_pairing import (
+    HARDWARE_TIERS,
+    INTERVAL_FIELDS,
+    PAIR_FIELDS,
+    automatic_pairs,
+    ratio_statistics,
+)
 
-METHOD_VERSION = "integer-speed-chain-v1"
+METHOD_VERSION = "integer-speed-chain-v2-memory-capacity"
 GENERATIONS = ("cpu92", "cpu95", "cpu2000", "cpu2006", "cpu2017", "cpu2026")
 EDGES = tuple(zip(GENERATIONS, GENERATIONS[1:]))
 REPLICATES = 10000
@@ -68,7 +74,7 @@ def analyze(database: Path, research_dir: Path = RESEARCH, fit_dir: Path = DERIV
     for old, new in EDGES:
         rows = automatic_pairs(results, old, new)
         pairs.extend(rows)
-        cohorts.append([r for r in rows if r["match_tier"] == "hardware_near"])
+        cohorts.append([r for r in rows if r["match_tier"] in HARDWARE_TIERS])
     overlap = []
     for i, j in combinations(range(len(EDGES)), 2):
         configs = {config_key(r) for r in cohorts[i]} & {config_key(r) for r in cohorts[j]}
@@ -84,7 +90,7 @@ def analyze(database: Path, research_dir: Path = RESEARCH, fit_dir: Path = DERIV
     for m, mode in enumerate(MODES):
         point, draws = [0.0], [np.zeros(REPLICATES)]
         for (old, new), cohort in zip(EDGES, cohorts):
-            stats = ratio_statistics(cohort, mode, {"hardware_near"})
+            stats = ratio_statistics(cohort, mode, HARDWARE_TIERS)
             logs = configuration_logs(cohort, mode)
             if stats is None:
                 raise ValueError(f"too few configurations for the {old}-{new} {mode} speed edge")
@@ -164,7 +170,7 @@ def analyze(database: Path, research_dir: Path = RESEARCH, fit_dir: Path = DERIV
         method_version=METHOD_VERSION,
         unit="speed-VAXen: VAX-11/780 = 1 = one SPECint92 speed point (SPEC92 reference machine)",
         database_inputs_sha256=digest,
-        pairing="automatic hardware_near over resolved system, processor, chips, clock (1%), memory, cores and threads",
+        pairing="automatic hardware tiers over resolved system, processor, chips, clock (1%), cache, memory topology/rank, cores and threads; memory capacity may differ when slots, speed, rank and cache agree",
         estimator="system median, processor-configuration median, mean over configurations (log scale)",
         bootstrap=dict(unit="processor configuration", replicates=REPLICATES, seed=SEED, edges="independent; overlap checked"),
         source_records={g: len(results[g]) for g in GENERATIONS},
@@ -174,7 +180,7 @@ def analyze(database: Path, research_dir: Path = RESEARCH, fit_dir: Path = DERIV
         code_sha256=code_hashes(Path(__file__)),
         limitations=[
             "Speed counts one job, not throughput; CPU2017 speed may use several threads",
-            "CPU92/CPU95 speed pairs are automatic hardware_near matches, not individually reviewed like the rate anchor",
+            "CPU92/CPU95 speed pairs are automatic hardware-tier matches, not individually reviewed like the rate anchor",
             "Edge independence of disjoint cohorts is an assumption; shared compiler or workload biases remain unmodeled",
             "CI95 covers mean scale factors, not individual-machine prediction error",
         ],

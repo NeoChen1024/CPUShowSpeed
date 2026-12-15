@@ -19,6 +19,7 @@ from cpushowspeed.database.observation_store import connect, inputs_digest
 from cpushowspeed.spec.cpu92_rate_fit import VAX_RATE92_REFERENCE, selected_pairs
 from cpushowspeed.spec.rate_chain_inputs import MODES, SCENARIOS, read_rate_factors
 from cpushowspeed.spec.rate_fit import GENERATIONS as LATER_GENERATIONS
+from cpushowspeed.spec.result_pairing import HARDWARE_TIERS
 
 METHOD_VERSION = "integer-rate-chain-bootstrap-v1"
 GENERATIONS = ("cpu92", *LATER_GENERATIONS)
@@ -95,7 +96,7 @@ def analyze_chain(database: Path, research_dir: Path, fit_dir: Path) -> dict:
             row
             for row in pairs
             if (row["old_generation"], row["new_generation"]) == edge
-            and (row["review_decision"] == "accept" if index == 0 else row["match_tier"] == "hardware_near")
+            and (row["review_decision"] == "accept" if index == 0 else row["match_tier"] in HARDWARE_TIERS)
         ]
         for index, edge in enumerate(EDGES)
     ]

@@ -5,14 +5,16 @@ owning document as work lands; remove superseded items.
 
 ## SPEC hardware matching and bridge expansion
 
-- [ ] Re-extract cached integer SPEC disclosures (CPU95–CPU2026) into a
+- [x] Re-extract cached integer SPEC disclosures (CPU95–CPU2026) into a
       hardware detail table covering cache, RAM, chips/cores/threads, copies,
       OS/compiler/flags; quantify missing fields per generation before expanding
       bridge fits.
-- [ ] Review candidate pairs currently excluded by the hardware-near rules:
-      CPU92→CPU95 and CPU95→CPU2000 speed clock mismatches; CPU2000→CPU2006,
-      CPU2006→CPU2017 and CPU2017→CPU2026 memory/threads differences; non-x86
-      SPARC, POWER, Itanium, Alpha, PA-RISC and MIPS candidates.
+- [ ] Review remaining candidate pairs excluded by the hardware-tier rules:
+      CPU92→CPU95 and CPU95→CPU2000 speed clock mismatches (mostly genuine clock
+      differences; consider a separate clock-scaling study), CPU2000→CPU2006
+      cache/identity and rank-different memory candidates, CPU2017→CPU2026 thread
+      mismatches, and non-x86 SPARC, POWER, Itanium, Alpha, PA-RISC and MIPS
+      candidates.
 - [ ] Recover SPEC89–SPEC92 source documents and hardware configurations
       (original newsletters/scans, Netlib, Usenet, vendor reports) to rebuild
       early bridges beyond the narrow SPEC89→SPEC92 peak bridge.

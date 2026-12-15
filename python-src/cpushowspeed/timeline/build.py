@@ -192,7 +192,7 @@ def spec_rows(db, dates, digest):
                         evidence_class=("reported_speed_defined_scale" if defined else f"reported_{track}_normalized_estimate"),
                         uncertainty_scope=u["uncertainty_scope"],
                         calibration_route="SPECint92 speed = speed-VAXen" if defined else generation.upper() + " " + chain,
-                        calibration_scenario="same_os" if track == "rate" else "hardware_near",
+                        calibration_scenario="same_os" if track == "rate" else "hardware_near_memory_capacity",
                         measurement_scope="reported_system_rate" if track == "rate" else "reported_single_job_speed",
                         chips=result.chips or "",
                         cores=result.cores or "",

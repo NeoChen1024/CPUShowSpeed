@@ -11,6 +11,7 @@ from pathlib import Path
 
 from cpushowspeed.mix.network_fit import MIX_METRICS, TIMELINE_RUN
 from cpushowspeed.research_io import read_csv
+from cpushowspeed.spec.result_pairing import HARDWARE_TIERS
 from cpushowspeed.spec.speed_chain import DERIVED as SPEED_DERIVED
 from cpushowspeed.spec.speed_chain import FACTORS as SPEED_FACTORS
 
@@ -297,7 +298,7 @@ def build_lineage(output):
             y=float(r[f"old_{mode}"]),
         )
         for r in read_csv(pairs_path)
-        if r["match_tier"] == "hardware_near"
+        if r["match_tier"] in HARDWARE_TIERS
         for mode in ("base", "peak")
         if r[f"{mode}_ratio"] != ""
     ]
