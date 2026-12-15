@@ -8,6 +8,7 @@ import tempfile
 from pathlib import Path
 
 import click
+from cpushowspeed.spec89.backlog import audit_backlog_command
 from cpushowspeed.spec89.build import build_snapshot
 from cpushowspeed.spec89.helman import merge_helman_command
 from cpushowspeed.spec89.usenet_sources import recover_messages
@@ -113,3 +114,4 @@ def recover_command(archive_dir: Path, manifest: Path, output_dir: Path) -> None
 
 
 spec89.add_command(merge_helman_command)
+spec89.add_command(audit_backlog_command)

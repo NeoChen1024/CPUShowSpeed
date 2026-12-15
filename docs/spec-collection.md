@@ -143,3 +143,12 @@ and DIMM slots/speed/rank where only memory capacity differs. The
 `uv run cpushowspeed chain audit-memory-capacity` command compares that policy
 with a `hardware_near`-only baseline and writes edge and conditional-chain
 comparison tables under `data/derived/spec/memory-capacity/`.
+
+## SPEC89/SPEC92 hardware backlog
+`uv run cpushowspeed spec89 audit-backlog` combines the local-only SPEC89
+snapshot (`data/raw/spec89/`), the existing CPU92 Netlib disclosures and
+already-extracted DEC SPEC92 observations. It writes system inventories,
+missing-hardware-field flags, source-paired bridge rows, additional bridge
+candidates, SPECint89 targets lacking SPEC92 evidence and existing gap/lead
+lists under `data/derived/spec89/backlog/`. The command does not fetch or
+admit new sources.
