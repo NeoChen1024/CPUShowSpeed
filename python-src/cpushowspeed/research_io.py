@@ -26,14 +26,21 @@ def code_hashes(entry):
     import hashlib
 
     package = Path(__file__).resolve().parent
+    root = package.parents[1]
     pending = [Path(entry)]
     result = {}
     while pending:
         path = pending.pop().resolve()
-        if str(path) in result or not path.is_file():
+        if not path.is_file():
+            continue
+        try:
+            key = path.relative_to(root).as_posix()
+        except ValueError:
+            key = str(path)
+        if key in result:
             continue
         content = path.read_bytes()
-        result[str(path)] = hashlib.sha256(content).hexdigest()
+        result[key] = hashlib.sha256(content).hexdigest()
         for node in ast.walk(ast.parse(content)):
             if isinstance(node, ast.ImportFrom) and (node.module or "").startswith("cpushowspeed."):
                 base = package.joinpath(*node.module.split(".")[1:])
