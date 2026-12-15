@@ -122,3 +122,10 @@ integer/floating-point speed/rate tracks. Current detailed audit scope is intege
 Selected CSV tables retain benchmark copies/threads by mode; legacy CPU95/2000 HTML
 rate tables are supported. No runtime count is inferred from enabled CPU resources.
 [Resource audit](../research/spec-sources.md#source-fields-and-execution-resources) owns findings and coverage.
+
+`uv run cpushowspeed spec audit-hardware` combines each cached integer bulk row
+with its parsed disclosure into `data/derived/spec/hardware-audit/hardware-details.csv`
+and writes per-generation/track missing-field counts to `hardware-coverage.csv`.
+The table retains cache strings, raw and normalized memory, chips/cores/threads,
+clock/turbo fields, OS/compiler/compiler category, pointer size, parallelization,
+and base/peak runtime copy or thread ranges. It does not change any fit inputs.

@@ -3,16 +3,31 @@
 Unchecked items are not implemented or verified. Move stable findings to their
 owning document as work lands; remove superseded items.
 
-- [ ] Review hardware-near CPU95→CPU2026 rate pairs against detailed disclosures;
-      especially check copy counts, software, memory and enabled hardware.
+## SPEC hardware matching and bridge expansion
+
+- [ ] Re-extract cached integer SPEC disclosures (CPU95–CPU2026) into a
+      hardware detail table covering cache, RAM, chips/cores/threads, copies,
+      OS/compiler/flags; quantify missing fields per generation before expanding
+      bridge fits.
+- [ ] Review candidate pairs currently excluded by the hardware-near rules:
+      CPU92→CPU95 and CPU95→CPU2000 speed clock mismatches; CPU2000→CPU2006,
+      CPU2006→CPU2017 and CPU2017→CPU2026 memory/threads differences; non-x86
+      SPARC, POWER, Itanium, Alpha, PA-RISC and MIPS candidates.
+- [ ] Recover SPEC89–SPEC92 source documents and hardware configurations
+      (original newsletters/scans, Netlib, Usenet, vendor reports) to rebuild
+      early bridges beyond the narrow SPEC89→SPEC92 peak bridge.
+- [ ] Pilot open multi-architecture benchmark sources (OpenBenchmarking/
+      Phoronix, Geekbench Browser, Blender Open Data, vendor/architecture
+      reports) as a separate auxiliary track for architectures and generations
+      missing from official SPEC overlaps.
+
 - [ ] Refit the CPU2026 edge as its published integer-rate cohort grows, and
       seek independent nonadjacent or three-suite overlaps for a cycle check.
 - [ ] Assess systematic calibration bias separately from the implemented
       conditional chain bootstrap intervals before treating the result as a
       public historical performance index.
-- [ ] Search original early SPEC newsletters for additional CPU92 rate
-      disclosures, especially before the 1993 Netlib coverage; keep the 1992
-      Digital manufacturer brief separate from official submissions.
+- [ ] Keep the 1992 Digital manufacturer brief separate from official
+      submissions; it is supporting source evidence, not a SPEC submission.
 - [ ] Extend the [historical JSONL observations](../research/data/historical/README.md)
       with source-checked mix definitions, configuration details and timing
       conditions; reproduce published KIPS calculations before fitting them.
@@ -35,12 +50,8 @@ owning document as work lands; remove superseded items.
 
 ## Historical calibration follow-up
 
-- [ ] Seek more SPECint89/SPECint92 hardware-near overlaps; the one-edge speed
-      bridge has a narrow peak-only cohort.
 - [ ] Validate older-machine estimates against independent evidence; agreement
       with inferred SPEC89 targets is not observed-target validation.
-- [ ] Review the CPU92/CPU95 speed pairs (the speed chain uses automatic
-      hardware-near pairs; the rate anchor's pairs are reviewed).
 - [ ] Assess architecture/source holdouts and chronological extrapolation while
       retaining valid diverse observations regardless of residual magnitude.
 - [ ] Define a trace/timing measurement contract before implementing the PDP-8/E
