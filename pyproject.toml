@@ -45,6 +45,7 @@ target-version = ["py311"]
 
 [tool.isort]
 profile = "black"
+line_length = 132
 
 [tool.setuptools.package-data]
 "cpushowspeed.timeline" = ["web/*.js"]
