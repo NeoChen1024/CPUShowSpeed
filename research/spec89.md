@@ -121,7 +121,8 @@ used for source-checked hardware and score extraction:
   `dec_alpha_osf1_spec_sheets_1993` candidates that still need SPECint89.
 - [HP Apollo 9000 Series 700 Performance Brief, October 1992](https://www.hpmuseum.net/capcha/freecap_wrap.php?c=722):
   local `data/raw/spec/cpu92/hp/700Series_PerformanceBrief_5091-5750E_47pages_Oct92.pdf`;
-  scanned 47-page PDF (5091-5750E, locally OCRed at 200 dpi). Page 9 gives
+  scanned 47-page PDF (5091-5750E, locally OCRed at 200 dpi and
+  cross-checked with Chandra OCR). Page 9 gives
   Series 700 model/processor/clock/cache/SPECint92/SPECfp92 data; pdf pp. 11-16
   contain SPECint92/SPECfp92/SPECmark89 charts; Appendix B (pdf pp. 36-38)
   gives individual benchmark results, system configurations, and compilers.
