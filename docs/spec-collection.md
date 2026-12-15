@@ -149,8 +149,9 @@ comparison tables under `data/derived/spec/memory-capacity/`.
 snapshot (`data/raw/spec89/`), the existing CPU92 Netlib disclosures,
 already-extracted DEC SPEC92 observations, the extracted HP 700
 Performance Brief (G05) system table, the DEC Alpha OSF/1 official
-SPEC92 sheet table, and the DECstation/VAX/VAXstation performance-report
-tables. It writes system inventories,
+SPEC92 sheet table, the DEC Alpha OpenVMS/OSF/1 performance-brief summary
+table, and the DECstation/VAX/VAXstation performance-report tables. It writes
+system inventories,
 missing-hardware-field flags, source-paired bridge rows, additional bridge
 candidates, SPECint89 targets lacking SPEC92 evidence and existing gap/lead
 lists under `data/derived/spec89/backlog/`. The command does not fetch or

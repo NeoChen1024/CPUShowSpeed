@@ -22,8 +22,10 @@ owning document as work lands; remove superseded items.
       and consume them in the backlog audit.
 - [x] Extract the DEC Alpha OSF/1 official SPEC CINT92/CFP92 sheet hardware and
   scores from CHM 102749938 into
-  `research/data/spec/cpu92-dec-alpha-osf1-spec-sheets-1993-systems.csv` and
-  consume them in the backlog audit.
+  `research/data/spec/cpu92-dec-alpha-osf1-spec-sheets-1993-systems.csv`, plus
+  the OpenVMS/OSF/1 Server and Workstation performance-brief summary tables
+  into `research/data/spec/cpu92-dec-alpha-performance-briefs-1992-1993-systems.csv`,
+  and consume both in the backlog audit.
 - [x] Extract the recovered DECstation v2.1, VAXstation v3.0, VAX 4000/6000
   and DTJ VAX system tables into
   `research/data/spec/cpu89-decstation-1992-systems.csv`,

@@ -116,9 +116,13 @@ used for source-checked hardware and score extraction:
   OSF/1 official sheets are in
   [data/spec/cpu92-dec-alpha-osf1-spec-sheets-1993-systems.csv](data/spec/cpu92-dec-alpha-osf1-spec-sheets-1993-systems.csv)
   (DEC 3000 Model 300L/300/400/500/500X, DEC 4000/7000/10000 Model 610;
-  cache, memory, OS, compiler, SPECint92 and SPECfp92). They carry no
-  SPECint89 values; `spec89 audit-backlog` lists them as
-  `dec_alpha_osf1_spec_sheets_1993` candidates that still need SPECint89.
+  cache, memory, OS, compiler, SPECint92 and SPECfp92). The OpenVMS/OSF/1
+  Server and Workstation brief summaries (PDF pp.82,117,153,167) are in
+  [data/spec/cpu92-dec-alpha-performance-briefs-1992-1993-systems.csv](data/spec/cpu92-dec-alpha-performance-briefs-1992-1993-systems.csv)
+  (SPECmark89, SPECint92, SPECfp92 and one-CPU SPECrate values; server clock
+  speeds where stated). They carry no SPECint89 values; `spec89 audit-backlog`
+  lists them as `dec_alpha_osf1_spec_sheets_1993` and
+  `dec_alpha_performance_briefs_1992_1993` candidates that still need SPECint89.
 - [HP Apollo 9000 Series 700 Performance Brief, October 1992](https://www.hpmuseum.net/capcha/freecap_wrap.php?c=722):
   local `data/raw/spec/cpu92/hp/700Series_PerformanceBrief_5091-5750E_47pages_Oct92.pdf`;
   scanned 47-page PDF (5091-5750E, locally OCRed at 200 dpi and
@@ -138,6 +142,24 @@ used for source-checked hardware and score extraction:
   not the missing May 6 R4000 comparison table. It records that the R4000
   Magnum SPECint89 value was corrected to 40.0 and repeats IBM RS/6000 970
   values; the original May 6 table (G08) remains open.
+
+### Remaining local material not yet extracted (2026-12-16)
+- `data/raw/spec/cpu92/chm/102749924-05-0002-acc.pdf` was already cached
+  (retrieved 2026-09-26) and is Systems Performance Evaluation Cooperative
+  newsletter Vol. 3 Issue 4, December 1991 (43 pages). It contains SPECint92
+  and SPECfp92 scoreboards (PDF pp. 8-11, May 1993 data) and CINT2.0/CFP2.0
+  benchmark notes; the scoreboards are secondary score list data without
+  hardware configurations and have not been extracted.
+- CHM 102749954 PDF pp. 1-19 and 42-67 contain internal VAX 4000
+  performance-monitor data and departmental performance-report charts; the
+  relevant hardware/config and score tables are already extracted above.
+- CHM 102749938 PDF pp. 183-240 cover the AXP Personal Computer Windows NT
+  brief and are outside the SPEC89/92 hardware-config scope.
+- Snapshot gaps still open: G01 (complete 1989-1992 SPEC Newsletter run),
+  G02/G11/G12/G13 (Aburto raw tables/bench.tar.gz, McCalpin files and
+  remaining Usenet extraction), G03/G04 (full DEC performance documents),
+  G08 (May 6 1992 Microprocessor Report table), and G14 (Convex C240
+  provenance). G05/G06/G09/G10 are recovered locally.
 
 ## Evidence path
 

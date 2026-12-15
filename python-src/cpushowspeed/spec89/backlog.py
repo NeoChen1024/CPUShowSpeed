@@ -24,6 +24,7 @@ DEFAULT_ALPHA_SPEC_SHEETS = Path("research/data/spec/cpu92-dec-alpha-osf1-spec-s
 DEFAULT_DECSTATION_REPORT = Path("research/data/spec/cpu89-decstation-1992-systems.csv")
 DEFAULT_VAX_REPORT = Path("research/data/spec/cpu89-dec-vax-4000-6000-1992-systems.csv")
 DEFAULT_VAXSTATION_REPORT = Path("research/data/spec/cpu89-dec-vaxstation-1992-systems.csv")
+DEFAULT_ALPHA_BRIEFS = Path("research/data/spec/cpu92-dec-alpha-performance-briefs-1992-1993-systems.csv")
 
 HARDWARE_FIELDS = ("cpu", "clock", "cache", "os", "compiler", "chips", "cores", "threads", "memory")
 SNAPSHOT_SPEC_FIELDS = ("SPECint89", "SPECfp89", "SPECmark89")
@@ -371,6 +372,7 @@ def build_backlog(
     decstation_report: Path,
     vax_report: Path,
     vaxstation_report: Path,
+    alpha_briefs: Path,
     output_dir: Path,
 ) -> dict[str, object]:
     aggregate_rows = _read_csv(aggregate)
@@ -499,6 +501,7 @@ def build_backlog(
     decstation_rows = _read_csv(decstation_report) if decstation_report.exists() else []
     vax_rows = _read_csv(vax_report) if vax_report.exists() else []
     vaxstation_rows = _read_csv(vaxstation_report) if vaxstation_report.exists() else []
+    alpha_briefs_rows = _read_csv(alpha_briefs) if alpha_briefs.exists() else []
     existing_scores = (
         curated_rows
         + alpha_existing
@@ -507,6 +510,7 @@ def build_backlog(
         + _system_report_scores(decstation_rows, "decstation_performance_summary_1992")
         + _system_report_scores(vax_rows, "dec_vax_performance_reports_1992")
         + _system_report_scores(vaxstation_rows, "dec_vaxstation_performance_summary_1992")
+        + _system_report_scores(alpha_briefs_rows, "dec_alpha_performance_briefs_1992_1993")
     )
 
     # Group CPU92 Netlib records by canonical system key plus processor/clock configuration.
@@ -914,6 +918,7 @@ def build_backlog(
         "existing_decstation_report_systems": len(decstation_rows),
         "existing_vax_report_systems": len(vax_rows),
         "existing_vaxstation_report_systems": len(vaxstation_rows),
+        "existing_alpha_briefs_systems": len(alpha_briefs_rows),
         "additional_bridge_candidates": len(candidates),
         "additional_candidate_status": dict(candidate_counts),
         "specint89_systems_without_spec92": len(targets),
@@ -942,6 +947,7 @@ def _score_values(rows, field):
 @click.option("--decstation-report", type=click.Path(path_type=Path), default=DEFAULT_DECSTATION_REPORT, show_default=True)
 @click.option("--vax-report", type=click.Path(path_type=Path), default=DEFAULT_VAX_REPORT, show_default=True)
 @click.option("--vaxstation-report", type=click.Path(path_type=Path), default=DEFAULT_VAXSTATION_REPORT, show_default=True)
+@click.option("--alpha-briefs", type=click.Path(path_type=Path), default=DEFAULT_ALPHA_BRIEFS, show_default=True)
 @click.option("--output-dir", type=click.Path(path_type=Path), default=Path("data/derived/spec89/backlog"), show_default=True)
 def audit_backlog_command(
     snapshot: Path,
@@ -956,6 +962,7 @@ def audit_backlog_command(
     decstation_report: Path,
     vax_report: Path,
     vaxstation_report: Path,
+    alpha_briefs: Path,
     output_dir: Path,
 ) -> None:
     """Inventory SPEC89/92 systems, hardware-field gaps, and bridge candidates."""
@@ -973,6 +980,7 @@ def audit_backlog_command(
             decstation_report,
             vax_report,
             vaxstation_report,
+            alpha_briefs,
             output_dir,
         )
     except (OSError, ValueError, KeyError, json.JSONDecodeError) as exc:
