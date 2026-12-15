@@ -100,7 +100,13 @@ used for source-checked hardware and score extraction:
   local `data/raw/spec/cpu92/chm/102749938-05-0002-acc.pdf`; a DEC performance
   documents collection including Alpha AXP Server/Workstation performance
   briefs (pdf pp. 80-180), Alpha system clocks, and official SPEC CINT92/CFP92
-  sheets (pdf pp. 304-336 in extracted text).
+  sheets (pdf pp. 304-336 in extracted text). Extracted values for the eight
+  OSF/1 official sheets are in
+  [data/spec/cpu92-dec-alpha-osf1-spec-sheets-1993-systems.csv](data/spec/cpu92-dec-alpha-osf1-spec-sheets-1993-systems.csv)
+  (DEC 3000 Model 300L/300/400/500/500X, DEC 4000/7000/10000 Model 610;
+  cache, memory, OS, compiler, SPECint92 and SPECfp92). They carry no
+  SPECint89 values; `spec89 audit-backlog` lists them as
+  `dec_alpha_osf1_spec_sheets_1993` candidates that still need SPECint89.
 - [HP Apollo 9000 Series 700 Performance Brief, October 1992](https://www.hpmuseum.net/capcha/freecap_wrap.php?c=722):
   local `data/raw/spec/cpu92/hp/700Series_PerformanceBrief_5091-5750E_47pages_Oct92.pdf`;
   scanned 47-page PDF (5091-5750E, locally OCRed at 200 dpi). Page 9 gives

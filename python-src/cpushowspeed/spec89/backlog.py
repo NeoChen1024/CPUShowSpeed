@@ -20,6 +20,7 @@ DEFAULT_OBSERVATIONS = Path("data/curated/observation.jsonl")
 DEFAULT_SOURCES = Path("data/curated/source.jsonl")
 DEFAULT_ALPHA_BRIEF = Path("research/data/spec/cpu92-dec-alpha-openvms-1992.csv")
 DEFAULT_HP700_BRIEF = Path("research/data/spec/cpu92-hp700-brief-1992-systems.csv")
+DEFAULT_ALPHA_SPEC_SHEETS = Path("research/data/spec/cpu92-dec-alpha-osf1-spec-sheets-1993-systems.csv")
 
 HARDWARE_FIELDS = ("cpu", "clock", "cache", "os", "compiler", "chips", "cores", "threads", "memory")
 SNAPSHOT_SPEC_FIELDS = ("SPECint89", "SPECfp89", "SPECmark89")
@@ -293,9 +294,8 @@ def _conversion_notes(spec89_hw, spec92_hw):
     if spec89_clocks and spec92_clocks:
         old = set()
         for item in spec89_clocks:
-            match = re.search(r"\d+(?:\.\d+)?", item)
-            if match:
-                old.add(float(match.group()))
+            for value in re.findall(r"\d+(?:\.\d+)?", item):
+                old.add(float(value))
         new = {float(item) for item in spec92_clocks if re.fullmatch(r"\d+(?:\.\d+)?", str(item))}
         if old and new and not any(abs(a / b - 1) <= 0.01 for a in old for b in new if b):
             notes.append(f"clock_mismatch={sorted(old)}<->{sorted(new)}")
@@ -315,6 +315,7 @@ def build_backlog(
     sources_path: Path,
     alpha_brief: Path,
     hp700_brief: Path,
+    alpha_spec_sheets: Path,
     output_dir: Path,
 ) -> dict[str, object]:
     aggregate_rows = _read_csv(aggregate)
@@ -401,7 +402,46 @@ def build_backlog(
                     compiler=compiler,
                 )
             )
-    existing_scores = curated_rows + alpha_existing + hp_existing
+    alpha_sheets_rows = _read_csv(alpha_spec_sheets) if alpha_spec_sheets.exists() else []
+    alpha_sheets_existing = []
+    for row in alpha_sheets_rows:
+        memory_raw = f"{row.get('memory_mb', '')} MB"
+        cache_raw = "; ".join(
+            value
+            for value in (
+                row.get("primary_cache", ""),
+                row.get("secondary_cache", ""),
+                row.get("other_cache", ""),
+            )
+            if value and value.lower() != "none"
+        )
+        compiler = "; ".join(value for value in (row.get("c_compiler", ""), row.get("fortran_compiler", "")) if value)
+        for metric in ("SPECint92", "SPECfp92"):
+            score = row.get(metric, "").strip()
+            if not score:
+                continue
+            alpha_sheets_existing.append(
+                dict(
+                    source_class="dec_alpha_osf1_spec_sheets_1993",
+                    record_id=row["record_id"],
+                    source_id=row.get("source_document", ""),
+                    system=row["system"],
+                    match_key=_match_key(row["system"]),
+                    metric=metric,
+                    score=score,
+                    mode="",
+                    os_condition=row.get("operating_system", ""),
+                    source_url=row.get("source_url", ""),
+                    locator=f"PDF pp. {row.get('pdf_page_range', '')}; printed pp. {row.get('printed_page_range', '')}",
+                    processor=row.get("processor", ""),
+                    clock_mhz=row.get("clock_mhz", ""),
+                    memory_raw=memory_raw if row.get("memory_mb") else "",
+                    cache=cache_raw,
+                    compiler=compiler,
+                    chips=row.get("chips", ""),
+                )
+            )
+    existing_scores = curated_rows + alpha_existing + hp_existing + alpha_sheets_existing
 
     # Group CPU92 Netlib records by canonical system key plus processor/clock configuration.
     netlib_groups = defaultdict(list)
@@ -560,6 +600,7 @@ def build_backlog(
             spec92_cache = [row.get("cache", "") for row in rows if row.get("cache")]
             spec92_compiler = [row.get("compiler", "") for row in rows if row.get("compiler")]
             spec92_memory = [row.get("memory_raw", "") for row in rows if row.get("memory_raw")]
+            spec92_chips = [str(row.get("chips", "")) for row in rows if row.get("chips")]
             spec92_os = [row.get("os_condition", "") for row in rows if row.get("os_condition")]
             notes = _conversion_notes(
                 spec89_hw,
@@ -569,7 +610,7 @@ def build_backlog(
                     "cache": spec92_cache,
                     "os": spec92_os,
                     "compiler": spec92_compiler,
-                    "chips": [],
+                    "chips": spec92_chips,
                     "memory": spec92_memory,
                 },
             )
@@ -594,7 +635,7 @@ def build_backlog(
                     spec92_scores=scores,
                     spec92_processor=_joined(spec92_cpu, "; "),
                     spec92_clock_mhz=_joined(spec92_clock, "; "),
-                    spec92_chips="",
+                    spec92_chips=_joined(spec92_chips, "; "),
                     spec92_memory=_joined(spec92_memory, "; "),
                     spec92_cache=_joined(spec92_cache, "; "),
                     spec92_os=_joined(spec92_os, "; "),
@@ -607,7 +648,7 @@ def build_backlog(
                                 "cache": spec92_cache,
                                 "os": spec92_os,
                                 "compiler": spec92_compiler,
-                                "chips": [],
+                                "chips": spec92_chips,
                                 "memory": spec92_memory,
                             }
                         )
@@ -802,6 +843,8 @@ def build_backlog(
         "existing_spec92_score_rows": len(existing_rows),
         "existing_hp700_brief_systems": len(hp_rows),
         "existing_hp700_brief_score_rows": len(hp_existing),
+        "existing_alpha_osf1_spec_sheet_systems": len(alpha_sheets_rows),
+        "existing_alpha_osf1_spec_sheet_score_rows": len(alpha_sheets_existing),
         "additional_bridge_candidates": len(candidates),
         "additional_candidate_status": dict(candidate_counts),
         "specint89_systems_without_spec92": len(targets),
@@ -826,6 +869,7 @@ def _score_values(rows, field):
 @click.option("--sources", "sources_path", type=click.Path(path_type=Path), default=DEFAULT_SOURCES, show_default=True)
 @click.option("--alpha-brief", type=click.Path(path_type=Path), default=DEFAULT_ALPHA_BRIEF, show_default=True)
 @click.option("--hp700-brief", type=click.Path(path_type=Path), default=DEFAULT_HP700_BRIEF, show_default=True)
+@click.option("--alpha-spec-sheets", type=click.Path(path_type=Path), default=DEFAULT_ALPHA_SPEC_SHEETS, show_default=True)
 @click.option("--output-dir", type=click.Path(path_type=Path), default=Path("data/derived/spec89/backlog"), show_default=True)
 def audit_backlog_command(
     snapshot: Path,
@@ -836,6 +880,7 @@ def audit_backlog_command(
     sources_path: Path,
     alpha_brief: Path,
     hp700_brief: Path,
+    alpha_spec_sheets: Path,
     output_dir: Path,
 ) -> None:
     """Inventory SPEC89/92 systems, hardware-field gaps, and bridge candidates."""
@@ -849,6 +894,7 @@ def audit_backlog_command(
             sources_path,
             alpha_brief,
             hp700_brief,
+            alpha_spec_sheets,
             output_dir,
         )
     except (OSError, ValueError, KeyError, json.JSONDecodeError) as exc:

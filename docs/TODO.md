@@ -20,6 +20,10 @@ owning document as work lands; remove superseded items.
 - [x] Extract the recovered HP 700 Performance Brief (G05) system and
       configuration tables into `research/data/spec/cpu92-hp700-brief-1992-systems.csv`
       and consume them in the backlog audit.
+- [x] Extract the DEC Alpha OSF/1 official SPEC CINT92/CFP92 sheet hardware and
+      scores from CHM 102749938 into
+      `research/data/spec/cpu92-dec-alpha-osf1-spec-sheets-1993-systems.csv` and
+      consume them in the backlog audit.
 - [ ] Recover SPEC89–SPEC92 source documents and hardware configurations
       (original newsletters/scans, Netlib, Usenet, vendor reports) to rebuild
       early bridges beyond the narrow SPEC89→SPEC92 peak bridge.
