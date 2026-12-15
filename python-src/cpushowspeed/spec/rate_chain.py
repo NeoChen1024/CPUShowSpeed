@@ -13,6 +13,7 @@ from pathlib import Path
 
 import click
 import numpy as np
+from cpushowspeed.calibration_stats import bootstrap_log_means as _bootstrap_log_means
 from cpushowspeed.database.curated_tables import DATABASE
 from cpushowspeed.database.observation_store import connect, inputs_digest
 from cpushowspeed.spec.cpu92_rate_fit import VAX_RATE92_REFERENCE, selected_pairs
@@ -69,15 +70,9 @@ def audit_overlap(cohorts: list[list[dict]]) -> list[dict]:
 
 
 def bootstrap_log_means(logs: dict, stream: str, replicates: int = REPLICATES) -> np.ndarray:
-    if len(logs) < 3:
-        raise ValueError(f"too few configuration clusters for {stream}")
     # Independent, reproducible streams across edges and modes. Do not align
     # the identical seeds used in separate marginal CI calculations.
-    digest = hashlib.sha256(f"{SEED}:{stream}".encode()).digest()
-    rng = np.random.Generator(np.random.PCG64(int.from_bytes(digest[:16], "big")))
-    values = np.asarray([logs[key] for key in sorted(logs)], dtype=np.float64)
-    indices = rng.integers(0, len(values), size=(replicates, len(values)))
-    return values[indices].mean(axis=1)
+    return _bootstrap_log_means(logs, SEED, stream, replicates)
 
 
 def propagate(edge_logs: np.ndarray) -> np.ndarray:

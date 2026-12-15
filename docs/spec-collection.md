@@ -136,3 +136,10 @@ pair exports from `data/derived/spec/fitting/` with that detail table and writes
 `data/derived/spec/hardware-audit/`. It classifies clock, memory, core/thread
 and processor-identity differences, compares cache strings and memory
 slots/speed, and flags memory-capacity-only candidates for review.
+
+`uv run cpushowspeed chain audit-memory-capacity` compares the existing
+`hardware_near` fits with fits that also admit
+`hardware_near_memory_capacity` pairs (same CPU, clock, chips, cores, threads,
+cache, DIMM slots/speed/rank; only memory capacity differs). It writes edge and
+conditional-chain comparison tables under `data/derived/spec/memory-capacity/`
+without changing the production factors.

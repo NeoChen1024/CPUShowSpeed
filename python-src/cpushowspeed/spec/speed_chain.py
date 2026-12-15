@@ -24,6 +24,7 @@ from pathlib import Path
 
 import click
 import numpy as np
+from cpushowspeed.calibration_stats import bootstrap_log_means
 from cpushowspeed.database.curated_tables import DATABASE
 from cpushowspeed.database.observation_store import MODES, connect, inputs_digest, spec_results
 from cpushowspeed.research_io import code_hashes
@@ -56,10 +57,7 @@ def _write(path: Path, rows: list[dict], fields=None) -> None:
 
 def _bootstrap(logs: dict, stream: str) -> np.ndarray:
     """Configuration-cluster bootstrap of one edge's mean log factor, from its own reproducible stream."""
-    digest = hashlib.sha256(f"{SEED}:{stream}".encode()).digest()
-    rng = np.random.Generator(np.random.PCG64(int.from_bytes(digest[:16], "big")))
-    values = np.asarray([logs[key] for key in sorted(logs)], dtype=np.float64)
-    return values[rng.integers(0, len(values), size=(REPLICATES, len(values)))].mean(axis=1)
+    return bootstrap_log_means(logs, SEED, stream, REPLICATES)
 
 
 def analyze(database: Path, research_dir: Path = RESEARCH, fit_dir: Path = DERIVED) -> dict:

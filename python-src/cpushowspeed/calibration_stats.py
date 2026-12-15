@@ -1,9 +1,12 @@
 """Shared model-balanced calibration and validation statistics."""
 
+import hashlib
 import math
 import random
 import statistics
 from collections import defaultdict
+
+import numpy as np
 
 ANCHOR = 25500 / 604800
 POLICY = "model-balanced-relative-error-v2"
@@ -14,6 +17,17 @@ def quantile(values, p):
     index = (len(values) - 1) * p
     lo, hi = math.floor(index), math.ceil(index)
     return values[lo] + (values[hi] - values[lo]) * (index - lo)
+
+
+def bootstrap_log_means(logs, seed, stream, replicates):
+    """Configuration-cluster bootstrap of one edge's mean log factor, from its own reproducible stream."""
+    if len(logs) < 3:
+        raise ValueError(f"too few configuration clusters for {stream}")
+    digest = hashlib.sha256(f"{seed}:{stream}".encode()).digest()
+    rng = np.random.Generator(np.random.PCG64(int.from_bytes(digest[:16], "big")))
+    values = np.asarray([logs[key] for key in sorted(logs)], dtype=np.float64)
+    indices = rng.integers(0, len(values), size=(replicates, len(values)))
+    return values[indices].mean(axis=1)
 
 
 def fit(rows, bootstrap, seed):

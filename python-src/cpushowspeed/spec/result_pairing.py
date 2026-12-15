@@ -128,6 +128,67 @@ def memory_mib(value: str) -> float | None:
     return None
 
 
+def _raw_value(fields, *names):
+    if not fields:
+        return ""
+    normalized = {str(key).strip(): value for key, value in fields.items()}
+    for name in names:
+        value = normalized.get(name)
+        if value is not None and str(value).strip():
+            return str(value).strip()
+    return ""
+
+
+def memory_text(fields):
+    return _raw_value(fields, "Memory", "memory", "memory_raw")
+
+
+def cache_signature(fields):
+    values = [
+        _raw_value(fields, "1st Cache", "1st Level Cache", "Primary Cache", "primary_cache", "l1_cache"),
+        _raw_value(fields, "2nd Cache", "2nd Level Cache", "Secondary Cache", "secondary_cache", "l2_cache"),
+        _raw_value(fields, "3rd Cache", "3rd Level Cache", "l3_cache"),
+        _raw_value(fields, "Other Cache", "other_cache"),
+    ]
+    result = []
+    for value in values:
+        token = re.sub(r"[^a-z0-9]+", "", value.lower())
+        result.append("" if token in {"", "none", "na"} else token)
+    return tuple(result)
+
+
+def memory_traits(text):
+    text = str(text or "")
+    slots = re.search(r"\b(\d+)\s*[x×*]\s*\d+(?:\.\d+)?\s*(?:GB|MB|TB)\b", text, re.I)
+    speeds = set()
+    for match in re.finditer(r"running\s+at\s+(\d+)", text, re.I):
+        speeds.add("running:" + match.group(1))
+    for match in re.finditer(r"(?:DDR\d?|PC\d)[-/]?[\w]+", text, re.I):
+        speeds.add(match.group(0).lower().replace(" ", ""))
+    for match in re.finditer(r"\b(\d+(?:\.\d+)?)\s*MHz\b", text, re.I):
+        speeds.add("mhz:" + match.group(1))
+    ranks = {token.lower() for token in re.findall(r"\b\d+Rx\d+\b", text, re.I)}
+    return slots.group(1) if slots else "", frozenset(speeds), frozenset(ranks)
+
+
+def memory_capacity_only(old: "Result", new: "Result") -> bool:
+    old_cache, new_cache = cache_signature(old.raw_fields), cache_signature(new.raw_fields)
+    if not any(old_cache) or old_cache != new_cache:
+        return False
+    old_slots, old_speeds, old_ranks = memory_traits(memory_text(old.raw_fields))
+    new_slots, new_speeds, new_ranks = memory_traits(memory_text(new.raw_fields))
+    return bool(
+        old.memory_mib
+        and new.memory_mib
+        and old.memory_mib != new.memory_mib
+        and old_slots
+        and old_slots == new_slots
+        and old_speeds
+        and old_speeds == new_speeds
+        and old_ranks == new_ranks
+    )
+
+
 def positive(value: str | None) -> float | None:
     try:
         score = float(value or "")
@@ -236,8 +297,13 @@ def automatic_pairs(results: dict[str, list[Result]], older: str, newer: str) ->
                 processor_known = "broad_family" not in (old.processor_basis, new.processor_basis) or _same_text(
                     old.system, new.system
                 )
-                near = clock_agrees and memory_agrees and cores_agree and threads_agree and processor_known
-                tier = "hardware_near" if near else "name_cpu_chips_only"
+                cpu_near = clock_agrees and cores_agree and threads_agree and processor_known
+                if cpu_near and memory_agrees:
+                    tier = "hardware_near"
+                elif cpu_near and memory_capacity_only(old, new):
+                    tier = "hardware_near_memory_capacity"
+                else:
+                    tier = "name_cpu_chips_only"
                 pairs.append(_pair(old, new, tier))
     return pairs
 

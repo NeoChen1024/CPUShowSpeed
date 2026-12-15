@@ -12,7 +12,15 @@ import click
 from cpushowspeed.research_io import write_csv
 from cpushowspeed.spec.collect import GENERATIONS
 from cpushowspeed.spec.execution_resources import integer, load_disclosure
-from cpushowspeed.spec.result_pairing import clock_mhz, disclosure_url, memory_mib, positive, read_checked_bulk
+from cpushowspeed.spec.result_pairing import (
+    cache_signature,
+    clock_mhz,
+    disclosure_url,
+    memory_mib,
+    memory_traits,
+    positive,
+    read_checked_bulk,
+)
 
 DETAIL_FIELDS = (
     "generation",
@@ -285,29 +293,6 @@ def _normalized(value):
     return " ".join(re.sub(r"[^a-z0-9]+", " ", str(value).lower()).split())
 
 
-def _cache_key(row, prefix):
-    values = []
-    for field in ("l1_cache", "l2_cache", "l3_cache", "other_cache"):
-        raw = row.get(f"{prefix}_{field}", "") if prefix else row.get(field, "")
-        value = re.sub(r"[^a-z0-9]+", "", str(raw).lower())
-        values.append("" if value in {"", "none", "na"} else value)
-    return tuple(values)
-
-
-def _memory_traits(text):
-    text = str(text or "")
-    slots = re.search(r"\b(\d+)\s*[x×*]\s*\d+(?:\.\d+)?\s*(?:GB|MB|TB)\b", text, re.I)
-    speeds = set()
-    for match in re.finditer(r"running\s+at\s+(\d+)", text, re.I):
-        speeds.add("running:" + match.group(1))
-    for match in re.finditer(r"(?:DDR\d?|PC\d)[-/]?[\w]+", text, re.I):
-        speeds.add(match.group(0).lower().replace(" ", ""))
-    for match in re.finditer(r"\b(\d+(?:\.\d+)?)\s*MHz\b", text, re.I):
-        speeds.add("mhz:" + match.group(1))
-    ranks = {token.lower() for token in re.findall(r"\b\d+Rx\d+\b", text, re.I)}
-    return slots.group(1) if slots else "", frozenset(speeds), frozenset(ranks)
-
-
 def _candidate_class(row, old, new, joined):
     reasons = []
     try:
@@ -338,8 +323,8 @@ def _candidate_class(row, old, new, joined):
         reasons.append("processor_identity")
     if not reasons:
         reasons.append("identity_rule")
-    old_traits = _memory_traits(old.get("memory_raw", "") if old else row.get("old_memory_raw", ""))
-    new_traits = _memory_traits(new.get("memory_raw", "") if new else row.get("new_memory_raw", ""))
+    old_traits = memory_traits(old.get("memory_raw", "") if old else row.get("old_memory_raw", ""))
+    new_traits = memory_traits(new.get("memory_raw", "") if new else row.get("new_memory_raw", ""))
     slots_same = bool(old_traits[0] and new_traits[0] and old_traits[0] == new_traits[0])
     speeds_same = bool(old_traits[1] and new_traits[1] and old_traits[1] == new_traits[1])
     ranks_same = old_traits[2] == new_traits[2]
@@ -352,13 +337,15 @@ def _candidate_class(row, old, new, joined):
     else:
         memory_class = "missing_capacity"
     if old and new:
-        cache_match = "same" if _cache_key(old, None) == _cache_key(new, None) else "different"
+        cache_match = "same" if cache_signature(old) == cache_signature(new) else "different"
     else:
         cache_match = "unavailable"
     if "clock" in reasons:
         review_class = "clock_differs"
-    elif reasons == ["memory"] and memory_class == "capacity_diff_same_slots_speed" and cache_match == "same":
+    elif reasons == ["memory"] and memory_class == "capacity_diff_same_slots_speed" and cache_match == "same" and ranks_same:
         review_class = "priority_memory_capacity_only"
+    elif reasons == ["memory"] and memory_class == "capacity_diff_same_slots_speed" and cache_match == "same":
+        review_class = "review_memory_rank_diff"
     elif reasons == ["memory"] and cache_match == "same":
         review_class = "review_memory_capacity_only"
     elif "memory" in reasons:

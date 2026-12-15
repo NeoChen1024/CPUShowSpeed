@@ -5,7 +5,7 @@ from pathlib import Path
 
 from cpushowspeed.database.observation_records import observation, write_jsonl
 from cpushowspeed.spec.execution_policy import agreement
-from cpushowspeed.spec.result_pairing import Result, _pair
+from cpushowspeed.spec.result_pairing import Result, _pair, automatic_pairs
 
 
 def result(copies, peak=None, track="rate"):
@@ -45,6 +45,30 @@ class InputContractTests(unittest.TestCase):
         self.assertEqual(p["base_unfiltered_ratio"], 1)
         self.assertEqual(p["old_base"], 9)
         self.assertEqual(p["peak_ratio"], 1)
+
+    def test_memory_capacity_only_tier_requires_matching_cache_slots_speed_and_rank(self):
+        memory = {
+            "1st Level Cache": "32 KB I + 32 KB D",
+            "2nd Level Cache": "256 KB",
+            "3rd Level Cache": "8 MB",
+            "Other Cache": "None",
+            "Memory": "1024 MB (8 x 128 MB 2Rx8 PC4-2400)",
+        }
+        old = replace(result(8), generation="cpu2006", processor_basis="sku", raw_fields=memory)
+        new = replace(
+            old,
+            generation="cpu2017",
+            memory_mib=2048,
+            raw_fields={**memory, "Memory": "2048 MB (8 x 256 MB 2Rx8 PC4-2400)"},
+        )
+        pairs = automatic_pairs({"cpu2006": [old], "cpu2017": [new]}, "cpu2006", "cpu2017")
+        self.assertEqual(pairs[0]["match_tier"], "hardware_near_memory_capacity")
+        rank_diff = replace(
+            new,
+            raw_fields={**memory, "Memory": "2048 MB (8 x 256 MB 2Rx4 PC4-2400)"},
+        )
+        pairs = automatic_pairs({"cpu2006": [old], "cpu2017": [rank_diff]}, "cpu2006", "cpu2017")
+        self.assertEqual(pairs[0]["match_tier"], "name_cpu_chips_only")
 
     def test_unknown_nonuniform_and_different_quantities_are_not_assumed_equal(self):
         a = result(8)
