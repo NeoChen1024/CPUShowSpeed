@@ -78,24 +78,36 @@ They are not tracked in Git. Page references are from extracted text and will be
 used for source-checked hardware and score extraction:
 
 - [Digital Technical Journal 4(3), Summer 1992](https://vmssoftware.com/docs/dtj-v04-03-1992.pdf):
-  local `data/raw/spec/cpu92/dtj/dtj_v04-03_1992.pdf`; VAX 6000 Model 600/500
-  and VAX 4000 Model 400/500/600 and 100/MicroVAX 3100/90 SPEC Release 1
-  tables, plus NVAX/KA52/KA675 hardware descriptions. The original
+  local `data/raw/spec/cpu92/dtj/dtj_v04-03_1992.pdf`; Table 3 (p.73) gives
+  VAX 4000 Models 400/500/600 SPEC Release 1 scores, Table 1 (p.82) gives
+  VAX 4000 Model 100 and MicroVAX 3100 Model 90 scores, and pp.63-66/75-82
+  describe KA675/KA680/KA690/KA50/KA52 clocks and backup caches. The original
   `1000bit.it` URL returned HTTP 999; the `vmssoftware.com` mirror was used.
+  Extracted rows are in
+  [data/spec/cpu89-dec-vax-4000-6000-1992-systems.csv](data/spec/cpu89-dec-vax-4000-6000-1992-systems.csv).
 - [DECstation Family Performance Summary v2.1, April 1992](https://web-docs.gsi.de/~kraemer/COLLECTION/DEC/decstation-Apr-92.pdf):
   local `data/raw/spec/cpu92/dec/decstation-Apr-92.pdf`; Tables 4-1/4-2 contain
-  DECstation and competitor SPEC ratios, and Tables 3-1/3-2 contain CPU/FPU
-  benchmark results.
+  DECstation and competitor SPEC ratios, Tables 3-1/3-2 contain CPU/FPU
+  benchmark results, and Appendix A gives test configurations. Extracted
+  values for seven DECstations are in
+  [data/spec/cpu89-decstation-1992-systems.csv](data/spec/cpu89-decstation-1992-systems.csv)
+  (SPECmark89/SPECint89/SPECfp89 plus CPU, clock, FPU, cache, memory, OS and
+  compiler).
 - [VAXstation 4000 Family Performance Summary v2.0, March 1992](http://web-docs.gsi.de/~kraemer/COLLECTION/DEC/vaxstation-family.pdf):
   local `data/raw/spec/cpu92/dec/vaxstation-family.pdf`; Table 4-2 contains
-  VAXstation and competitor SPECmark/SPECint/SPECfp values. The gap target
-  (Version 3.0, July 1992, EC-N0857-51) remains unrecovered.
+  VAXstation and competitor SPECmark/SPECint/SPECfp values. The Version 3.0
+  (July 1992) target is present inside CHM 102749954 at PDF pp. 68-101;
+  extracted values for five VAXstations are in
+  [data/spec/cpu89-dec-vaxstation-1992-systems.csv](data/spec/cpu89-dec-vaxstation-1992-systems.csv)
+  from its Table 3-2 (p.73) and Appendix A (pp.95-96).
 - [CHM 102749954-05-0003-acc](https://archive.computerhistory.org/resources/access/text/2024/09/102749954-05-0003-acc.pdf):
-  local `data/raw/spec/cpu92/chm/102749954-05-0003-acc.pdf`; this is a DEC
-  performance report bundle / VAX 4000 SPECmarks analysis, not the VAXstation
-  Family Performance Summary v3.0 label in the old gap list. It includes
-  Table 6-1 cache information (p.24), Table 6-2 hardware/software
-  configurations (p.26), and VAX 4000 SPEC tables.
+  local `data/raw/spec/cpu92/chm/102749954-05-0003-acc.pdf`; a DEC performance
+  report bundle: pp. 1-67 are the VAX 4000 SPECmarks analysis (Table 6-1
+  cache p.24, Table 6-2 hardware/software p.26, SPEC results p.20), and
+  pp. 68-101 are Digital's VAXstation 4000 Family Performance Summary v3.0.
+  Extracted VAX 4000/6000 rows are in
+  [data/spec/cpu89-dec-vax-4000-6000-1992-systems.csv](data/spec/cpu89-dec-vax-4000-6000-1992-systems.csv),
+  combining this report with the DTJ article tables and hardware descriptions.
 - [CHM 102749938-05-0002-acc](https://archive.computerhistory.org/resources/access/text/2024/09/102749938-05-0002-acc.pdf):
   local `data/raw/spec/cpu92/chm/102749938-05-0002-acc.pdf`; a DEC performance
   documents collection including Alpha AXP Server/Workstation performance
