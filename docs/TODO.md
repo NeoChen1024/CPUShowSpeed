@@ -17,6 +17,9 @@ owning document as work lands; remove superseded items.
       candidates.
 - [x] Build the local SPEC89/92 system, hardware-field and bridge-candidate
       backlog with `cpushowspeed spec89 audit-backlog`.
+- [x] Extract the recovered HP 700 Performance Brief (G05) system and
+      configuration tables into `research/data/spec/cpu92-hp700-brief-1992-systems.csv`
+      and consume them in the backlog audit.
 - [ ] Recover SPEC89–SPEC92 source documents and hardware configurations
       (original newsletters/scans, Netlib, Usenet, vendor reports) to rebuild
       early bridges beyond the narrow SPEC89→SPEC92 peak bridge.

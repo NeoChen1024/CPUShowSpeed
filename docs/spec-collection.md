@@ -146,8 +146,9 @@ comparison tables under `data/derived/spec/memory-capacity/`.
 
 ## SPEC89/SPEC92 hardware backlog
 `uv run cpushowspeed spec89 audit-backlog` combines the local-only SPEC89
-snapshot (`data/raw/spec89/`), the existing CPU92 Netlib disclosures and
-already-extracted DEC SPEC92 observations. It writes system inventories,
+snapshot (`data/raw/spec89/`), the existing CPU92 Netlib disclosures,
+already-extracted DEC SPEC92 observations and the extracted HP 700
+Performance Brief (G05) system table. It writes system inventories,
 missing-hardware-field flags, source-paired bridge rows, additional bridge
 candidates, SPECint89 targets lacking SPEC92 evidence and existing gap/lead
 lists under `data/derived/spec89/backlog/`. The command does not fetch or

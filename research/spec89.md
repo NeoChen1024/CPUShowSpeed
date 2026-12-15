@@ -107,6 +107,13 @@ used for source-checked hardware and score extraction:
   Series 700 model/processor/clock/cache/SPECint92/SPECfp92 data; pdf pp. 11-16
   contain SPECint92/SPECfp92/SPECmark89 charts; Appendix B (pdf pp. 36-38)
   gives individual benchmark results, system configurations, and compilers.
+  Extracted values are in
+  [data/spec/cpu92-hp700-brief-1992-systems.csv](data/spec/cpu92-hp700-brief-1992-systems.csv)
+  (10 systems; reported manufacturer-brief values, not verified SPEC
+  submissions). It supplies SPECint89/SPECint92 for HP 9000/715/33
+  (26.8/24.2), 715/50 (40.2/36.5) and 720 (42.2/38.5), with cache, memory,
+  OS and compiler configuration; `spec89 audit-backlog` consumes it as
+  `hp700_performance_brief` candidates.
 - [Microprocessor Report 0607MSB, May 27 1992](https://web.archive.org/web/20221219034533id_/https://www.cecs.uci.edu/~papers/mpr/MPR/MSB/0607MSB.PDF):
   local `data/raw/spec/cpu92/mpr/0607MSB.pdf`; this is the May 27 errata issue,
   not the missing May 6 R4000 comparison table. It records that the R4000
