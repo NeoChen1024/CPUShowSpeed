@@ -33,8 +33,11 @@ owning document as work lands; remove superseded items.
   `research/data/spec/cpu89-dec-vax-4000-6000-1992-systems.csv`, and consume
   them in the backlog audit.
 - [ ] Recover SPEC89–SPEC92 source documents and hardware configurations
-      (original newsletters/scans, Netlib, Usenet, vendor reports) to rebuild
-      early bridges beyond the narrow SPEC89→SPEC92 peak bridge.
+  (original newsletters/scans, Netlib, Usenet, vendor reports) to rebuild
+  early bridges beyond the narrow SPEC89→SPEC92 peak bridge.
+- [ ] Finish Chandra OCR publication of CHM 102749954 dense raw-table pages
+  11/15/17/18/19 (needs larger model context or page splitting; the relevant
+  hardware and score pages are already extracted).
 - [ ] Pilot open multi-architecture benchmark sources (OpenBenchmarking/
       Phoronix, Geekbench Browser, Blender Open Data, vendor/architecture
       reports) as a separate auxiliary track for architectures and generations

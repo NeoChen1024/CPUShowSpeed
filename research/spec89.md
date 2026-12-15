@@ -153,6 +153,9 @@ used for source-checked hardware and score extraction:
 - CHM 102749954 PDF pp. 1-19 and 42-67 contain internal VAX 4000
   performance-monitor data and departmental performance-report charts; the
   relevant hardware/config and score tables are already extracted above.
+  Chandra OCR completed 96 of 101 pages; five dense raw monitor-table pages
+  (PDF pp. 11, 15, 17, 18, 19) exceeded practical response/retry limits and
+  remain unpublished in the DocIR batch.
 - CHM 102749938 PDF pp. 183-240 cover the AXP Personal Computer Windows NT
   brief and are outside the SPEC89/92 hardware-config scope.
 - Snapshot gaps still open: G01 (complete 1989-1992 SPEC Newsletter run),
