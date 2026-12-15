@@ -21,9 +21,9 @@
     "data/raw/classic/blobs/84/84dcf58a736be9fe1622801cbae47b984ae15915507f6b2108a5c29250180173": "7e3920bd0a901edb3b36f9077e8509b206def344051768ef37db7459905d014e"
   },
   "code_sha256": {
-    "/home/neo_chen/vcs/CPUShowSpeed/python-src/cpushowspeed/classic_mix.py": "91c1f0c4c96bd26d373d4e65dc51a57925d7966517fe0fbc0e1f461981f525ff",
-    "/home/neo_chen/vcs/CPUShowSpeed/python-src/cpushowspeed/classic_values.py": "348fedb309201fb703f530445059ba12eebef0cf5f2495706c1688979fd8206e",
-    "/home/neo_chen/vcs/CPUShowSpeed/python-src/cpushowspeed/research_io.py": "7c5345d069e0b41d7bf28cee1efc517f2e804ebd910e1210de856822191cc4da"
+    "python-src/cpushowspeed/classic_mix.py": "91c1f0c4c96bd26d373d4e65dc51a57925d7966517fe0fbc0e1f461981f525ff",
+    "python-src/cpushowspeed/classic_values.py": "348fedb309201fb703f530445059ba12eebef0cf5f2495706c1688979fd8206e",
+    "python-src/cpushowspeed/research_io.py": "7c5345d069e0b41d7bf28cee1efc517f2e804ebd910e1210de856822191cc4da"
   },
   "notes": [
     "Missing-score listings retained; no VAXen targets synthesized.",
