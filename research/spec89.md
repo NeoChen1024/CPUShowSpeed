@@ -70,6 +70,43 @@ Intel's [processor chronology](https://www.intel.com/pressroom/kits/quickrefyr.h
 (processor dates only) and HP's [1989 *Measure* index](https://www.hp.com/hpinfo/abouthp/histnfacts/publications/measure/index.html).
 The RS/6000 530 stays undated: the checked Redbook passage does not date it.
 
+### Local recovered source documents (2026-12-16)
+
+The following documents were recovered into local-only `data/raw/spec/cpu92/`
+storage, with `data/raw/spec/cpu92/recovered-sources.csv` as the local manifest.
+They are not tracked in Git. Page references are from extracted text and will be
+used for source-checked hardware and score extraction:
+
+- [Digital Technical Journal 4(3), Summer 1992](https://vmssoftware.com/docs/dtj-v04-03-1992.pdf):
+  local `data/raw/spec/cpu92/dtj/dtj_v04-03_1992.pdf`; VAX 6000 Model 600/500
+  and VAX 4000 Model 400/500/600 and 100/MicroVAX 3100/90 SPEC Release 1
+  tables, plus NVAX/KA52/KA675 hardware descriptions. The original
+  `1000bit.it` URL returned HTTP 999; the `vmssoftware.com` mirror was used.
+- [DECstation Family Performance Summary v2.1, April 1992](https://web-docs.gsi.de/~kraemer/COLLECTION/DEC/decstation-Apr-92.pdf):
+  local `data/raw/spec/cpu92/dec/decstation-Apr-92.pdf`; Tables 4-1/4-2 contain
+  DECstation and competitor SPEC ratios, and Tables 3-1/3-2 contain CPU/FPU
+  benchmark results.
+- [VAXstation 4000 Family Performance Summary v2.0, March 1992](http://web-docs.gsi.de/~kraemer/COLLECTION/DEC/vaxstation-family.pdf):
+  local `data/raw/spec/cpu92/dec/vaxstation-family.pdf`; Table 4-2 contains
+  VAXstation and competitor SPECmark/SPECint/SPECfp values. The gap target
+  (Version 3.0, July 1992, EC-N0857-51) remains unrecovered.
+- [CHM 102749954-05-0003-acc](https://archive.computerhistory.org/resources/access/text/2024/09/102749954-05-0003-acc.pdf):
+  local `data/raw/spec/cpu92/chm/102749954-05-0003-acc.pdf`; this is a DEC
+  performance report bundle / VAX 4000 SPECmarks analysis, not the VAXstation
+  Family Performance Summary v3.0 label in the old gap list. It includes
+  Table 6-1 cache information (p.24), Table 6-2 hardware/software
+  configurations (p.26), and VAX 4000 SPEC tables.
+- [CHM 102749938-05-0002-acc](https://archive.computerhistory.org/resources/access/text/2024/09/102749938-05-0002-acc.pdf):
+  local `data/raw/spec/cpu92/chm/102749938-05-0002-acc.pdf`; a DEC performance
+  documents collection including Alpha AXP Server/Workstation performance
+  briefs (pdf pp. 80-180), Alpha system clocks, and official SPEC CINT92/CFP92
+  sheets (pdf pp. 304-336 in extracted text).
+- [Microprocessor Report 0607MSB, May 27 1992](https://web.archive.org/web/20221219034533id_/https://www.cecs.uci.edu/~papers/mpr/MPR/MSB/0607MSB.PDF):
+  local `data/raw/spec/cpu92/mpr/0607MSB.pdf`; this is the May 27 errata issue,
+  not the missing May 6 R4000 comparison table. It records that the R4000
+  Magnum SPECint89 value was corrected to 40.0 and repeats IBM RS/6000 970
+  values; the original May 6 table (G08) remains open.
+
 ## Evidence path
 
 Historical routes are anchored to **speed-VAXen**, the single-job quantity of
