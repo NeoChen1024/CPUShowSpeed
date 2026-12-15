@@ -208,14 +208,16 @@ def audit_fields(raw_dir, output, research_output, fetch_samples):
 
     # Inventory pre-bulk sources too. Their count semantics are reviewed separately.
     legacy = [
-        Path("research/data/spec89/aggregate89-plus-helman.csv"),
-        Path("research/data/spec89/v2.0.0/csv/bridges89_92.csv"),
-        Path("research/data/spec89/v2.0.0/csv/throughput89.csv"),
+        Path("data/raw/spec89/aggregate89-plus-helman.csv"),
+        Path("data/raw/spec89/v2.0.0/csv/bridges89_92.csv"),
+        Path("data/raw/spec89/v2.0.0/csv/throughput89.csv"),
         Path("research/data/spec/cpu92-dec-alpha-openvms-1992.csv"),
         Path("data/derived/spec/cpu92-rate/cpu92-rate-records.csv"),
         Path("data/derived/spec/cpu92-rate/cpu92-rate-benchmarks.csv"),
     ]
     for path in legacy:
+        if not path.exists():
+            continue
         with path.open(encoding="utf-8-sig", newline="") as f:
             rows = list(csv.DictReader(f))
         digest = hashlib.sha256(path.read_bytes()).hexdigest()

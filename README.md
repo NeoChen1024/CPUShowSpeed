@@ -1,84 +1,62 @@
 # CPUShowSpeed
-## 60 Years of CPU Benchmarks
 
-CPUShowSpeed studies historical computer performance on a common **VAXen**
-scale in two parallel quantities: **rate-VAXen** (whole-machine integer
-throughput) and **speed-VAXen** (one integer job). They are never merged or
-converted into each other. Published benchmark results, inferred scores and manual reconstructions remain distinguishable.
-The subtitle describes the research horizon; a complete sixty-year series has
-not yet been established.
+CPUShowSpeed collects historical CPU benchmark results and puts them on a common
+VAXen scale.
 
-## The unit: 1 VAX
+## The VAXen unit
 
-Both quantities set the VAX-11/780 to 1.
+Two quantities are kept separate and never converted into each other:
 
-**1 rate-VAX is the VAX-11/780 reference throughput under the SPEC CPU92
-integer-rate convention.** Its reference rate score is `604800 / 25500 ≈ 23.717647`, so:
-
-```text
-rate-VAXen = SPECrate_int92 × 25500 / 604800
-```
-
-The same normalization applies to the base metric `SPECrate_base_int92`.
-
-**1 speed-VAX is one SPECint92 speed point.** The VAX-11/780 is the SPEC92
-reference machine, so its SPECint92 is 1 by definition:
-
-```text
-speed-VAXen = SPECint92   (or SPECbase_int92)
-```
-
-Do not apply the rate conversion to a speed score or vice versa. A value inferred
-from another suite is an **estimated** VAX-equivalent, not a measured SPEC92
-submission. Classical, SPEC89 and instruction-mix estimates are speed-VAXen.
-On a multi-core machine rate ÷ speed approximates effective parallelism; it is a
-diagnostic, not a conversion. `1 VAX`, `2 VAXen`, `1k VAXen`,
-`2M VAXen` and `26m VAX` are display labels; stored values are unprefixed numbers.
-See [unit definitions](research/README.md#the-vaxen-unit) and the
-[SPEC CPU92 rate definition](https://www.spec.org/cpu92/specrate.txt).
-
-## The fitting assumption: y = kx
-
-The primary calibration assumes a **multiplicative relationship passing through
-the origin**, `y = k × x`, between benchmark scales. It does not fit an additive
-intercept. The coefficient is estimated from log score ratios: take medians
-within the declared model/configuration groups, average the group log ratios,
-then exponentiate. For modern adjacent suites, x is the newer suite's score and
-y the older suite's score; the direction is recorded for every model.
-
-This is a geometric ratio estimator, not ordinary least squares. On log axes
-its slope is fixed at one; a separately reported free slope is diagnostic.
-Base and peak are fitted separately. Repeated submissions are retained, while
-grouping controls their fit weight. The assumed relationship is approximate
-and need not hold equally across architectures, workloads or software.
-
-For classical composites, x is a fixed equal-weight geometric mean of the
-specified benchmark scores in declared units; a separate k is fitted for each
-combination. Factor CI95, held-out P95 error and prediction uncertainty are
-reported separately. Broader historical coverage is a research objective;
-increased error after adding valid evidence is not by itself a failed experiment.
-
-Integer speed has its own chain to SPECint92 (speed-VAXen); it is never
-fitted against rate and does not change the rate-VAXen definition.
-
-## Four research tracks
-
-| Track | Purpose | Current position |
+| Quantity | Meaning | Definition |
 | --- | --- | --- |
-| [1. VAXen reference](research/README.md#the-vaxen-unit) | Define the common unit and evidence classes | Two parallel quantities: rate-VAXen (CPU92 rate normalization) and speed-VAXen (SPECint92 = 1) |
-| [2. SPEC92–2026 rate and speed chains](research/spec-chains.md) | Fit successive integer-rate and integer-speed suites, separately | Both implemented, conditional calibration; CPU2026 coverage remains limited |
-| [3. SPEC89 recovery and bridge](research/spec89.md) | Recover scattered scores and link SPECint89 → SPECint92 speed | Implemented one-edge peak estimate |
-| [4. Classical benchmark extension](research/classical-fits.md) | Use early workloads to establish historical speed-VAXen calibration points | Direct and joint pair/triple experiments; older-machine extrapolation remains conditional |
+| **rate-VAXen** | Whole-machine integer throughput | `SPECrate_int92 × 25500 / 604800` (VAX-11/780 = 1) |
+| **speed-VAXen** | Single-job integer speed | `SPECint92` or `SPECbase_int92` (VAX-11/780 = 1) |
 
-Start with the [research index](research/README.md). The
-[model registry](research/model-registry.json) records metric types, datasets,
-calculation dependencies and shared evidence; its [generated catalog](research/catalog.md)
-provides a readable map of every research document. There is no implication that
-all routes are independent evidence or equally validated.
+The same definitions apply to base scores. Values estimated from other suites —
+SPEC89, classical benchmarks or instruction mixes — are always speed-VAXen, and
+stay labeled as estimates rather than measured SPEC92 results. On multicore
+machines, rate ÷ speed is a diagnostic of effective parallelism, not a conversion
+rule. Stored numbers are unprefixed; `1 VAX`, `2 VAXen`, `1k VAXen` are display
+labels only. See the [unit definitions](research/README.md#the-vaxen-unit) and
+the [SPEC CPU92 rate definition](https://www.spec.org/cpu92/specrate.txt).
 
-## Reproduce and explore
+## Calibration model
 
-On Arch Linux, use the repository-local environment managed by `uv`:
+Cross-suite scale factors use a multiplicative relationship through the origin,
+`y = k × x`. The factor `k` is a geometric ratio estimator: take medians within
+declared model/configuration groups, average the group log ratios, then
+exponentiate. For adjacent modern suites, `x` is the newer suite's score and `y`
+the older suite's; the direction is recorded for every model. This is not
+ordinary least squares, and a free slope is reported only as a diagnostic.
+
+Base and peak are fitted separately. Repeated submissions are retained, with
+grouping controlling their weight. The relationship is approximate and may vary
+across architectures, workloads and software. Classical composites use a fixed
+equal-weight geometric mean of specified benchmark scores with a separate `k` for
+each combination. Factor CI95, held-out P95 error and prediction uncertainty are
+reported separately. Integer speed follows its own chain to SPECint92 and is
+never fitted against rate.
+
+## Research tracks
+
+| Track | Purpose | Current state |
+| --- | --- | --- |
+| [1. VAXen reference](research/README.md#the-vaxen-unit) | Define the common unit and evidence classes | rate-VAXen (CPU92 rate normalization) and speed-VAXen (SPECint92 = 1) |
+| [2. SPEC92–2026 rate and speed chains](research/spec-chains.md) | Fit successive integer-rate and integer-speed suites separately | Implemented; conditional calibration, CPU2026 coverage still limited |
+| [3. SPEC89 recovery and bridge](research/spec89.md) | Recover SPEC89 scores and link SPECint89 → SPECint92 | One-edge peak estimate implemented |
+| [4. Classical benchmark extension](research/classical-fits.md) | Calibrate early workloads to speed-VAXen | Direct and joint pair/triple experiments; older-machine extrapolation conditional |
+
+CPUShowSpeed is an exploratory research project. A complete sixty-year series
+has not been established, and the routes in the diagram are not all independent
+evidence or equally validated. Start with the [research index](research/README.md);
+the [model registry](research/model-registry.json) records metric types,
+datasets, dependencies and shared evidence, and its [generated catalog](research/catalog.md)
+maps every research document.
+
+## Quick start
+
+Requires Python 3.11+ and [uv](https://docs.astral.sh/uv/). `requirements.txt`
+is the single dependency list.
 
 ```sh
 uv venv .venv
@@ -87,13 +65,27 @@ uv run --no-sync cpushowspeed --help
 uv run --no-sync cpushowspeed research validate
 ```
 
-`requirements.txt` is the single dependency list. To convert one SPEC score or
-any subset of classical scores to VAXen with calibration CI95, use the timeline's
-offline **Calculator** tab; the [classical prediction contract](docs/classical-prediction.md)
-describes its classical route.
+Raw documents and derived datasets (`data/raw/`, `data/derived/`) are generated
+locally and not tracked in Git. To build and view the [combined timeline](docs/timeline.md),
+initialize the submodules once, then run the export and serve it over HTTP:
 
-- [Combined VAXen timeline](docs/timeline.md): CPU-first history, rate-VAXen and speed-VAXen side by side, historical speed estimates and time zoom (`uv run cpushowspeed plot timeline`).
-  Initialize the `third-party/` submodules (decoder and theme sources) with `git submodule update --init`, then serve the Parquet-backed export over HTTP; no npm build is required.
-- [Documentation index](docs/README.md): contracts, methods and acquisition tools.
-- [Research index](research/README.md): current analyses, source evidence and diagnostics.
-- [Roadmap](docs/TODO.md): remaining evidence and validation work.
+```sh
+git submodule update --init
+uv run --no-sync cpushowspeed plot timeline
+```
+
+No npm build is required. The timeline's **Calculator** tab converts a SPEC score
+or a classical score subset to VAXen with calibration CI95; see the
+[classical prediction contract](docs/classical-prediction.md).
+
+## Documentation
+
+- [Documentation index](docs/README.md): contracts, methods and acquisition tools
+- [Research index](research/README.md): analyses, source evidence and diagnostics
+- [Roadmap](docs/TODO.md): open evidence and validation work
+
+## License
+
+Project code is released under the [MIT License](LICENSE). Third-party submodules
+and archived source material keep their own provenance and terms; see
+`third-party/` and [classic-benchs/original](classic-benchs/original/README.md).

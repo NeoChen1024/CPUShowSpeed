@@ -12,7 +12,7 @@ from cpushowspeed.spec89.build import build_snapshot
 from cpushowspeed.spec89.helman import merge_helman_command
 from cpushowspeed.spec89.usenet_sources import recover_messages
 
-DEFAULT_SNAPSHOT = Path("research/data/spec89/v2.0.0")
+DEFAULT_SNAPSHOT = Path("data/raw/spec89/v2.0.0")
 ARCHIVE_ONLY_CHECK = "all_37_messages_reextracted_from_uploaded_mbox_zips"
 
 

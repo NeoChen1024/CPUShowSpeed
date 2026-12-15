@@ -439,27 +439,30 @@
     },
     {
       "id": "spec89-snapshot",
-      "path": "research/data/spec89/v2.0.0",
+      "path": "data/raw/spec89/v2.0.0",
       "kind": "source-snapshot",
       "owner": "research/spec89.md",
-      "optional": false,
-      "lineage": "Collectors and republications can share upstream measurements"
+      "optional": true,
+      "local_only": true,
+      "lineage": "Local-only SPEC89 archive, not distributed in this repository"
     },
     {
       "id": "spec89-native-bridge",
-      "path": "research/data/spec89/v2.0.0/csv/bridges89_92.csv",
+      "path": "data/raw/spec89/v2.0.0/csv/bridges89_92.csv",
       "kind": "source-snapshot",
       "owner": "research/spec89.md",
-      "optional": false,
+      "optional": true,
+      "local_only": true,
       "lineage": "Subset of SPEC89 archive; 17 integer rows, 15 model keys; includes development-level observations"
     },
     {
       "id": "spec89-supplement",
-      "path": "research/data/spec89/aggregate89-plus-helman.csv",
+      "path": "data/raw/spec89/aggregate89-plus-helman.csv",
       "kind": "snapshot",
       "owner": "research/spec89.md",
-      "optional": false,
-      "lineage": ""
+      "optional": true,
+      "local_only": true,
+      "lineage": "Local-only combined SPEC89 plus Helman snapshot, not distributed in this repository"
     },
     {
       "id": "classic-acquisition",
@@ -2042,20 +2045,6 @@
       "role": "guide",
       "status": "current",
       "purpose": "Curated historical observations"
-    },
-    {
-      "path": "research/data/spec89/helman-1991/README.md",
-      "title": "Helman SPEC89 worksheet derivative (1991-03-31)",
-      "role": "guide",
-      "status": "current",
-      "purpose": "Helman SPEC89 worksheet derivative (1991-03-31)"
-    },
-    {
-      "path": "research/data/spec89/v2.0.0/README.md",
-      "title": "SPEC89 recovered observations, curated v2.0.0 snapshot",
-      "role": "guide",
-      "status": "current",
-      "purpose": "SPEC89 recovered observations, curated v2.0.0 snapshot"
     }
   ]
 }

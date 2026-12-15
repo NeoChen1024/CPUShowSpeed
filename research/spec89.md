@@ -8,7 +8,12 @@ were searched for is in [SPEC sources](spec-sources.md#spec-release-1--cpu89).
 
 ## Curated SPEC89 snapshot
 
-The [versioned dataset](data/spec89/v2.0.0/README.md) is a curated copy of the
+The curated SPEC89 snapshot and Helman supplement are kept locally under
+`data/raw/spec89/` and are not distributed in this repository; paths below refer
+to that local archive. The derived summary tables remain in
+[`research/data/classic/`](data/classic/README.md).
+
+The versioned dataset (`data/raw/spec89/v2.0.0`) is a curated copy of the
 user-provided consolidated research package. Its checksum manifest passed, and
 `cpushowspeed spec89 verify` reconstructs all 25 CSV tables and `summary.json`
 byte-for-byte and rechecks the 37 saved message hashes (2026-09-26). The
@@ -16,7 +21,7 @@ package records a re-extraction from MBOX ZIPs that are not included here, so
 that one check was not rerun. Internal consistency does not authenticate every
 score against its original publication.
 
-The [aggregate table](data/spec89/v2.0.0/csv/aggregate89.csv) has 381 source
+The aggregate table (`data/raw/spec89/v2.0.0/csv/aggregate89.csv`) has 381 source
 observations, 142 with `SPECint89`. It includes reference definitions,
 development and beta systems, a quarantined possible CPU-time approximation and
 repeated reports; these categories stay visible.
@@ -25,13 +30,13 @@ repeated reports; these categories stay visible.
 
 James Helman's Usenet post `<JIM.91Mar30161055@baroque.Stanford.EDU>` prints 40
 SPEC89 rows for 34 system labels, derived from McCalpin's `spec.sc` worksheet
-with added clocks and recent HP results. The preserved
-[message](data/spec89/helman-1991/source.txt) and
-[row-level CSV](data/spec89/helman-1991/observations.csv) agree line by line;
-the message matched the supplied `comp.benchmarks.mbox.zip` at its offsets and
-SHA-256 ([supplement directory](data/spec89/helman-1991/README.md)).
+with added clocks and recent HP results. The preserved message
+(`data/raw/spec89/helman-1991/source.txt`) and row-level CSV
+(`data/raw/spec89/helman-1991/observations.csv`) agree line by line; the message
+matched the supplied `comp.benchmarks.mbox.zip` at its offsets and SHA-256
+(`data/raw/spec89/helman-1991/README.md`).
 
-The [combined CSV](data/spec89/aggregate89-plus-helman.csv) keeps all 381
+The combined CSV (`data/raw/spec89/aggregate89-plus-helman.csv`) keeps all 381
 original observations and appends these as `R3H0001`–`R3H0040`
 (`measurement_type=published_worksheet_derivative`), **421 observations** in
 total, with no deduplication or score replacement. The post warns that
@@ -74,15 +79,16 @@ empirical edge:
 
 `SPECint89 → SPECint92 (= speed-VAXen)`.
 
-The [bridge table](data/spec89/v2.0.0/csv/bridges89_92.csv) has 34 cited
+The bridge table (`data/raw/spec89/v2.0.0/csv/bridges89_92.csv`) has 34 cited
 same-source rows. Seventeen give both `SPECint89` and `SPECint92`; the other
 seventeen give `SPECmark89`, which is a separate composite and is never treated
 as `SPECint89`. The 17 integer rows are 15 resolved systems (two IBM vectors are
 republished); nine are development-level. Their reported `SPECint92 /
 SPECint89` ratios range 0.893–1.056. The IBM 220 values `SPECint89 = 17.5`,
 `SPECint92 = 15.9` were checked against the
-[saved 1992-05-22 Usenet message](data/spec89/v2.0.0/sources/ibm_89_92_bridge_1992-05-22.txt),
-lines 34–42; the [*Microprocessor Report* comparison](https://www.cecs.uci.edu/~papers/mpr/MPR/ARTICLES/061203.pdf),
+saved 1992-05-22 Usenet message
+(`data/raw/spec89/v2.0.0/sources/ibm_89_92_bridge_1992-05-22.txt`), lines
+34–42; the [*Microprocessor Report* comparison](https://www.cecs.uci.edu/~papers/mpr/MPR/ARTICLES/061203.pdf),
 PDF page 3, Table 1, discusses why the two suites' ratings differ. Outside the
 table, six resolved systems (DECstation 5000/20, /25, /125, /133, /240 and HP
 9000/720) have both scores; they are recorded in the audit, not used.

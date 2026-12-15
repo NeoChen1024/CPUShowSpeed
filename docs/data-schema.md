@@ -342,7 +342,8 @@ The timeline and fitters then read these views instead of private lookups.
 | `year-*-changes.csv`, `*-targets.csv`, `*-open-leads.csv`, pass audits | Removed; the pass logs remain in Git history |
 | Fit outputs, timeline Parquet | Unchanged products, gaining input-table hashes |
 
-The SPEC89 v2.0.0 snapshot remains a versioned external package; it is adapted
+The SPEC89 v2.0.0 snapshot remains a local external package
+(`data/raw/spec89/v2.0.0`, not distributed in this repository); it is adapted
 into `observation`/`alias` rows rather than restructured.
 
 ## Migration plan

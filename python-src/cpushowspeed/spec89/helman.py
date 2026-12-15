@@ -11,9 +11,9 @@ from pathlib import Path
 
 import click
 
-DEFAULT_AGGREGATE = Path("research/data/spec89/v2.0.0/csv/aggregate89.csv")
-DEFAULT_SUPPLEMENT = Path("research/data/spec89/helman-1991")
-DEFAULT_OUTPUT = Path("research/data/spec89/aggregate89-plus-helman.csv")
+DEFAULT_AGGREGATE = Path("data/raw/spec89/v2.0.0/csv/aggregate89.csv")
+DEFAULT_SUPPLEMENT = Path("data/raw/spec89/helman-1991")
+DEFAULT_OUTPUT = Path("data/raw/spec89/aggregate89-plus-helman.csv")
 
 SYSTEM_NAMES = {
     "IBM_RS/6000-320": "IBM RS/6000 320",
@@ -173,7 +173,7 @@ def build_helman_merge(aggregate: Path, supplement: Path, output: Path, mbox_zip
                 "notes": "Published worksheet output; original spec.sc and underlying run disclosures not recovered. Per-MHz values are not IPC.",
                 "verification": "archived_message_sha256_verified",
                 "source_message_id": item["source_message_id"],
-                "source_file": "research/data/spec89/helman-1991/source.txt",
+                "source_file": "data/raw/spec89/helman-1991/source.txt",
                 "source_lines": str(line),
                 "import_batch": "helman_1991_supplement",
                 "original_record_id": item["record_id"],

@@ -341,38 +341,42 @@ def parse_classics(acquisition):
 
 def load_specs():
     records = []
-    for r in read_csv("research/data/spec89/aggregate89-plus-helman.csv"):
-        records.append(
-            dict(
-                id="spec89:" + r["record_id"],
-                cohort="SPEC89 aggregate",
-                system=r["system_normalized"],
-                source_url=r["source_url"],
-                clock_mhz=number(r["clock_MHz_raw"]),
-                processor_raw=r["cpu_raw"],
-                os_raw=r["operating_system"],
-                cpu_count=None,
-                evidence_class=r["evidence_class"],
-                metrics_raw={k: r[k] for k in ["SPECmark89", "SPECint89", "SPECfp89"]},
-                raw_record=r,
+    aggregate = Path("data/raw/spec89/aggregate89-plus-helman.csv")
+    if aggregate.exists():
+        for r in read_csv(aggregate):
+            records.append(
+                dict(
+                    id="spec89:" + r["record_id"],
+                    cohort="SPEC89 aggregate",
+                    system=r["system_normalized"],
+                    source_url=r["source_url"],
+                    clock_mhz=number(r["clock_MHz_raw"]),
+                    processor_raw=r["cpu_raw"],
+                    os_raw=r["operating_system"],
+                    cpu_count=None,
+                    evidence_class=r["evidence_class"],
+                    metrics_raw={k: r[k] for k in ["SPECmark89", "SPECint89", "SPECfp89"]},
+                    raw_record=r,
+                )
             )
-        )
-    for r in read_csv("research/data/spec89/v2.0.0/csv/throughput89.csv"):
-        records.append(
-            dict(
-                id="spec89-throughput:" + r["record_id"],
-                cohort="SPEC89 throughput archive",
-                system=r["system"],
-                source_url=r["source_url"],
-                clock_mhz=None,
-                processor_raw="",
-                os_raw=r["operating_system"],
-                cpu_count=number(r["processor_count"]),
-                evidence_class="archived_report",
-                metrics_raw={"SPECthruput89": r["SPECthruput89"]},
-                raw_record=r,
+    throughput = Path("data/raw/spec89/v2.0.0/csv/throughput89.csv")
+    if throughput.exists():
+        for r in read_csv(throughput):
+            records.append(
+                dict(
+                    id="spec89-throughput:" + r["record_id"],
+                    cohort="SPEC89 throughput archive",
+                    system=r["system"],
+                    source_url=r["source_url"],
+                    clock_mhz=None,
+                    processor_raw="",
+                    os_raw=r["operating_system"],
+                    cpu_count=number(r["processor_count"]),
+                    evidence_class="archived_report",
+                    metrics_raw={"SPECthruput89": r["SPECthruput89"]},
+                    raw_record=r,
+                )
             )
-        )
     for i, r in enumerate(read_csv("data/derived/spec/cpu92-rate/cpu92-rate-records.csv")):
         mhz = re.search(r"(\d+(?:\.\d+)?)\s*MHz", r["processor"], re.I)
         records.append(
@@ -437,8 +441,8 @@ def parse_sources_command(acquisition, output_root):
 
         inputs = [
             Path(acquisition),
-            Path("research/data/spec89/aggregate89-plus-helman.csv"),
-            Path("research/data/spec89/v2.0.0/csv/throughput89.csv"),
+            Path("data/raw/spec89/aggregate89-plus-helman.csv"),
+            Path("data/raw/spec89/v2.0.0/csv/throughput89.csv"),
             Path("data/derived/spec/cpu92-rate/cpu92-rate-records.csv"),
             Path("research/data/spec/cpu92-dec-alpha-openvms-1992.csv"),
         ]
@@ -447,7 +451,7 @@ def parse_sources_command(acquisition, output_root):
             "parsed_classic_rows": len(records),
             "spec_records": len(specs),
             "rejected_rows": len(rejected),
-            "inputs": {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs},
+            "inputs": {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs if p.exists()},
             "pdf_text_extractions": {r["source_id"]: r["text_extraction_sha256"] for r in records if "text_extraction_sha256" in r},
             "pdftotext_version": subprocess.run(["pdftotext", "-v"], capture_output=True, check=True)
             .stderr.decode()

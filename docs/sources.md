@@ -39,19 +39,20 @@ read-only raw storage outside Git; each imported record points back to its sourc
 
 ## Curated SPEC89 recovery data
 
-The [versioned SPEC89 snapshot](../research/data/spec89/v2.0.0/README.md)
-contains source-linked historical observations, saved Usenet messages, compact
-rebuild inputs, and a 25-table CSV export. Its package consistency checks pass,
-but source-specific verification flags remain in every result. The larger
-user-provided input bundle stays unchanged in the ignored local `inventories/`
-area; the generated workbook, redundant JSON export, and broad search index
-are not versioned. See the [checked package audit](../research/spec89.md#curated-spec89-snapshot)
-for CPU89–CPU92 overlap counts and limitations.
+The curated SPEC89 snapshot (`data/raw/spec89/v2.0.0`) is kept in local archive
+storage and is not distributed in this repository. It contains source-linked
+historical observations, saved Usenet messages, compact rebuild inputs, and a
+25-table CSV export. Its package consistency checks pass, but source-specific
+verification flags remain in every result. The larger user-provided input bundle
+stays unchanged in the ignored local `inventories/` area; the generated
+workbook, redundant JSON export, and broad search index are not versioned. See
+the [checked package audit](../research/spec89.md#curated-spec89-snapshot) for
+CPU89–CPU92 overlap counts and limitations.
 
-The [Helman 1991 supplement](../research/data/spec89/helman-1991/README.md)
-preserves a separate source-verified 40-row worksheet derivative. Its
-[combined CSV](../research/data/spec89/aggregate89-plus-helman.csv) adds the
-rows as source observations without changing the versioned snapshot.
+The Helman 1991 supplement (`data/raw/spec89/helman-1991`) preserves a separate
+source-verified 40-row worksheet derivative. Its combined CSV
+(`data/raw/spec89/aggregate89-plus-helman.csv`) adds the rows as source
+observations without changing the versioned snapshot.
 
 Printed SPEC89 means from Usenet posts that the package lacks are curated
 observations (`SPECint89` calibration inputs; SPECfp89 and SPECmark89 context),

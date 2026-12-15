@@ -123,11 +123,12 @@ def render(registry):
         )
     lines += ["", "## Datasets", "", "| ID | Owner | Path | Availability |", "| --- | --- | --- | --- |"]
     for d in registry["datasets"]:
-        lines.append(
-            f'| {d["id"]} | [guide](../{d["owner"]}) | `{d["path"]}` | '
-            + ("optional derived input" if d["optional"] else "required in checkout")
-            + " |"
+        availability = (
+            "local only (not distributed)"
+            if d.get("local_only")
+            else "optional derived input" if d["optional"] else "required in checkout"
         )
+        lines.append(f'| {d["id"]} | [guide](../{d["owner"]}) | `{d["path"]}` | ' + availability + " |")
     lines += [
         "",
         "## Document inventory",

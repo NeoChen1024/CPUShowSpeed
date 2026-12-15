@@ -223,7 +223,7 @@ relative to integer speed.
 ### Printed SPEC89 means, 1990–1991
 
 About 850 UTZOO posts mention SPEC results. Their integer-mean lines were
-compared with the [SPEC89 package plus Helman](data/spec89/aggregate89-plus-helman.csv);
+compared with the SPEC89 package plus Helman (`data/raw/spec89/aggregate89-plus-helman.csv`);
 four posts print means the package lacks. SPECint89 is a calibration input,
 SPECfp89 and SPECmark89 context.
 

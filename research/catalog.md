@@ -168,9 +168,9 @@ flowchart TD
 | --- | --- | --- | --- |
 | modern-rate-inputs | [guide](../docs/spec-collection.md) | `data/derived/spec` | optional derived input |
 | modern-factor-snapshots | [guide](../research/spec-chains.md) | `research/data/spec/fitting` | required in checkout |
-| spec89-snapshot | [guide](../research/spec89.md) | `research/data/spec89/v2.0.0` | required in checkout |
-| spec89-native-bridge | [guide](../research/spec89.md) | `research/data/spec89/v2.0.0/csv/bridges89_92.csv` | required in checkout |
-| spec89-supplement | [guide](../research/spec89.md) | `research/data/spec89/aggregate89-plus-helman.csv` | required in checkout |
+| spec89-snapshot | [guide](../research/spec89.md) | `data/raw/spec89/v2.0.0` | local only (not distributed) |
+| spec89-native-bridge | [guide](../research/spec89.md) | `data/raw/spec89/v2.0.0/csv/bridges89_92.csv` | local only (not distributed) |
+| spec89-supplement | [guide](../research/spec89.md) | `data/raw/spec89/aggregate89-plus-helman.csv` | local only (not distributed) |
 | classic-acquisition | [guide](../research/historical-sources.md) | `research/data/classic/acquisition.csv` | required in checkout |
 | classic-pdf-tables | [guide](../research/historical-sources.md) | `research/data/classic/pdf-extraction/tables.jsonl` | required in checkout |
 | curated-observations | [guide](../docs/data-schema.md) | `data/curated/observation.jsonl` | required in checkout |
@@ -227,5 +227,3 @@ Role distinguishes current analysis from evidence, diagnostics and guides.
 | [Classic collection and overlap snapshots](../research/data/classic/README.md) | guide | current |
 | [DEC, SSCL and Tomari/Hiraki table extraction](../research/data/classic/pdf-extraction/README.md) | guide | current |
 | [Curated historical observations](../research/data/historical/README.md) | guide | current |
-| [Helman SPEC89 worksheet derivative (1991-03-31)](../research/data/spec89/helman-1991/README.md) | guide | current |
-| [SPEC89 recovered observations, curated v2.0.0 snapshot](../research/data/spec89/v2.0.0/README.md) | guide | current |

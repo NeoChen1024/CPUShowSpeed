@@ -19,8 +19,9 @@ history.
 | [Historical sources](historical-sources.md) | Classical source acquisition, prior work, PDF tables, vendor reports, Usenet lists and early timing evidence |
 | [Identity and dates](identity-and-dates.md) | Processor and system resolution, date events, chronology selection, the CPU SKU catalogue and hardware-year evidence |
 
-Machine-readable snapshots are under [`data/`](data/): `spec/`, `spec89/`,
-`classic/`, `historical/`, `resource-refresh/` and `timeline/`. The
+Machine-readable snapshots are under [`data/`](data/): `spec/`, `classic/`,
+`historical/`, `resource-refresh/` and `timeline/`. The SPEC89 snapshot is kept
+in local-only storage (`data/raw/spec89/`) and is not distributed. The
 [classic](data/classic/README.md) and [historical](data/historical/README.md)
 guides describe their records. Large raw documents, DocIR, derived tuples and
 the timeline export stay outside Git. Original values, citations and qualifications must
@@ -33,7 +34,7 @@ decision 2026-10-03). **Rate-VAXen** is its reference throughput under SPEC92
 integer rate (`SPECrate_int92 × 25500 / 604800`); **speed-VAXen** is one
 SPECint92 point, since the VAX-11/780 is the SPEC92 reference machine. They are
 never converted into each other; classical, SPEC89 and mix estimates are
-speed-VAXen. The [README](../README.md#the-unit-1-vax) gives the public formula
+speed-VAXen. The [README](../README.md#the-vaxen-unit) gives the public formula
 and [methods](../docs/methods.md#vax-throughput-convention) the full convention.
 
 | Numeric type | Meaning | Interpretation |

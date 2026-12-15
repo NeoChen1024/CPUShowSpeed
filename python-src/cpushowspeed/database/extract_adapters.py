@@ -22,7 +22,7 @@ def score_unit(metric):
     return "native_suite_points"
 
 
-SPEC89_PACKAGE = Path("research/data/spec89/v2.0.0")
+SPEC89_PACKAGE = Path("data/raw/spec89/v2.0.0")
 
 
 def package_source(record):
@@ -32,8 +32,9 @@ def package_source(record):
     if raw.get("source_id"):
         found["legacy_id"] = "spec89/v2.0.0/sources:" + raw["source_id"]
     if raw.get("source_file"):
-        path = next(p for p in (Path(raw["source_file"]), SPEC89_PACKAGE / raw["source_file"]) if p.exists())
-        found["sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+        path = next((p for p in (Path(raw["source_file"]), SPEC89_PACKAGE / raw["source_file"]) if p.exists()), None)
+        if path is not None:
+            found["sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
     return found
 
 
@@ -78,6 +79,8 @@ def spec89_bridges():
     import csv
 
     path = SPEC89_PACKAGE / "csv" / "bridges89_92.csv"
+    if not path.exists():
+        return
     with path.open(encoding="utf-8-sig", newline="") as stream:
         for row in csv.DictReader(stream):
             yield dict(
