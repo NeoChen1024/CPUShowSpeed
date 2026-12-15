@@ -101,6 +101,12 @@ used for source-checked hardware and score extraction:
   documents collection including Alpha AXP Server/Workstation performance
   briefs (pdf pp. 80-180), Alpha system clocks, and official SPEC CINT92/CFP92
   sheets (pdf pp. 304-336 in extracted text).
+- [HP Apollo 9000 Series 700 Performance Brief, October 1992](https://www.hpmuseum.net/capcha/freecap_wrap.php?c=722):
+  local `data/raw/spec/cpu92/hp/700Series_PerformanceBrief_5091-5750E_47pages_Oct92.pdf`;
+  scanned 47-page PDF (5091-5750E, locally OCRed at 200 dpi). Page 9 gives
+  Series 700 model/processor/clock/cache/SPECint92/SPECfp92 data; pdf pp. 11-16
+  contain SPECint92/SPECfp92/SPECmark89 charts; Appendix B (pdf pp. 36-38)
+  gives individual benchmark results, system configurations, and compilers.
 - [Microprocessor Report 0607MSB, May 27 1992](https://web.archive.org/web/20221219034533id_/https://www.cecs.uci.edu/~papers/mpr/MPR/MSB/0607MSB.PDF):
   local `data/raw/spec/cpu92/mpr/0607MSB.pdf`; this is the May 27 errata issue,
   not the missing May 6 R4000 comparison table. It records that the R4000
