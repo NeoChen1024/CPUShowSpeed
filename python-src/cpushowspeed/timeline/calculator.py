@@ -10,7 +10,7 @@ import math
 from pathlib import Path
 
 import numpy as np
-from cpushowspeed.classical.predict import OPTIONS, predict_scores
+from cpushowspeed.classical.predict import COHORT, OPTIONS, SCENARIO, predict_scores
 from cpushowspeed.mix.network_fit import OUTPUT as MIX_OUTPUT
 from cpushowspeed.mix.network_fit import TIMELINE_RUN
 from cpushowspeed.research_io import read_csv
@@ -63,12 +63,10 @@ def calculator_payload():
     networks, hashes = {}, {}
     root = Path("data/derived/classic/network-fit")
     paths = [root / "coefficients.csv", root / "coefficient-log-draws.npz", root / "prediction-calibration.json"]
-    run = next(
-        r for r in json.loads(paths[2].read_text())["runs"] if r["scenario"] == "linear_clock" and r["cohort"] == "with_spec89"
-    )
+    run = next(r for r in json.loads(paths[2].read_text())["runs"] if (r["scenario"], r["cohort"]) == (SCENARIO, COHORT))
     # Validate the existing CLI bundle contract before embedding its bytes.
     predict_scores({run["metrics"][0]: 1}, root)
-    rows = [r for r in read_csv(paths[0]) if r["scenario"] == "linear_clock" and r["cohort"] == "with_spec89"]
+    rows = [r for r in read_csv(paths[0]) if (r["scenario"], r["cohort"]) == (SCENARIO, COHORT)]
     with np.load(paths[1], allow_pickle=False) as archive:
         networks["classical"] = _network(archive, run["draw_key"], run["metrics"], rows, "classical")
     mix_paths = [MIX_OUTPUT / "coefficients.csv", MIX_OUTPUT / "coefficient-log-draws.npz", MIX_OUTPUT / "audit.json"]

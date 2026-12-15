@@ -209,7 +209,7 @@ def _table(element, budget):
 
 
 def convert_rich_table(html: str) -> dict:
-    if not isinstance(html, str) or len(html) > 8_000_000:
+    if len(html) > 8_000_000:
         raise TableConversionError("HTML input limit exceeded")
     parser = TreeParser()
     parser.feed(html)

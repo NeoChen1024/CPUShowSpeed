@@ -27,8 +27,8 @@ def load_result(path: Path) -> dict:
     return doc
 
 
-def fmt(value: float | None, digits: int = 0) -> str:
-    return "—" if value is None else f"{value:,.{digits}f}"
+def fmt(value: float | None) -> str:
+    return "—" if value is None else f"{value:,.0f}"
 
 
 def warnings_for(doc: dict) -> list[str]:
@@ -60,7 +60,7 @@ def issue_title(doc: dict) -> str:
     )
 
 
-def render_issue(doc: dict, json_name: str, limit: int = ISSUE_BODY_LIMIT) -> tuple[str, bool]:
+def render_issue(doc: dict, json_name: str) -> tuple[str, bool]:
     """Returns the Markdown issue body and whether the full JSON is embedded in it."""
     host = doc["host"]
     build = doc["tool"]["build"]
@@ -112,7 +112,7 @@ def render_issue(doc: dict, json_name: str, limit: int = ISSUE_BODY_LIMIT) -> tu
     embedded = "\n".join(
         [head, f"<details><summary><code>{json_name}</code></summary>", "", "```json", payload, "```", "", "</details>", ""]
     )
-    if len(embedded) <= limit:
+    if len(embedded) <= ISSUE_BODY_LIMIT:
         return embedded, True
     note = f"The JSON ({len(payload):,} characters) exceeds GitHub's issue size limit; " f"`{json_name}.gz` is attached instead."
     return "\n".join([head, note, ""]), False

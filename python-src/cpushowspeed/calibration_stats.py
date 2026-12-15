@@ -68,11 +68,11 @@ def weighted_quantile(values, q):
     return ordered[-1][0]
 
 
-def error_summary(rows, *, group_key="model_key", residual_key="log_error"):
+def error_summary(rows):
     """Equal independent groups; equal observations within each group."""
     groups = defaultdict(list)
     for r in rows:
-        groups[r[group_key]].append(r[residual_key])
+        groups[r["model_key"]].append(r["log_error"])
     if not groups:
         return {}
     centers = [absolute_error_percent(statistics.median(v)) for v in groups.values()]

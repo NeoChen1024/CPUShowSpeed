@@ -58,18 +58,21 @@ def _rename(part, rename):
     return part
 
 
+SCROLLBAR_PREFIX = "::-webkit-scrollbar"
+
+
 def _scope(part, scope):
     if part == ":root":
         return scope
-    if part.startswith("::-webkit-scrollbar"):
+    if part.startswith(SCROLLBAR_PREFIX):
         return f"{scope}{part}, {scope} {part}"
     return f"{scope} {part}"
 
 
-def take(sheet, selectors, scope, rename=None, prefix=None):
-    """Scoped rules of `sheet` with exactly these selector lists, plus every rule starting with `prefix`."""
+def take(sheet, selectors, scope, rename=None):
+    """Scoped rules of `sheet` with exactly these selector lists, plus scrollbar rules."""
     blocks = _blocks((sheet / "style.css").read_text())
-    found = [(s, b) for s, b in blocks if s in selectors or (prefix and s.startswith(prefix))]
+    found = [(s, b) for s, b in blocks if s in selectors or s.startswith(SCROLLBAR_PREFIX)]
     missing = set(selectors) - {s for s, _ in found}
     if missing:
         raise ValueError(f"{sheet.name}: selectors not found: {sorted(missing)}")
@@ -266,7 +269,6 @@ def win98_css(scope):
         ],
         scope,
         rename={".window": "body", ".title-bar-text": "h1 span", ".title-bar": "h1"},
-        prefix="::-webkit-scrollbar",
     )
     own = _scoped(
         scope,
@@ -328,7 +330,6 @@ def system7_css(scope):
         ],
         scope,
         rename={".title-bar .title": "h1 span", ".title-bar": "h1", ".window": "body", ".btn": "button"},
-        prefix="::-webkit-scrollbar",
     )
     own = _scoped(
         scope,

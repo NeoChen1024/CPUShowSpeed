@@ -157,7 +157,7 @@ def read_checked_bulk(path: Path) -> tuple[list[dict[str, str]], str]:
     return rows, digest
 
 
-def _pair(old: Result, new: Result, tier: str, source_check: str = "bulk_hash_checked") -> dict[str, object]:
+def _pair(old: Result, new: Result, tier: str) -> dict[str, object]:
     row = {
         "old_generation": old.generation,
         "new_generation": new.generation,
@@ -193,7 +193,7 @@ def _pair(old: Result, new: Result, tier: str, source_check: str = "bulk_hash_ch
         "new_source_url": new.source_url,
         "old_source_container_sha256": old.source_container_sha256,
         "new_source_container_sha256": new.source_container_sha256,
-        "source_check": source_check,
+        "source_check": "bulk_hash_checked",
         "old_processor_basis": old.processor_basis,
         "new_processor_basis": new.processor_basis,
     }

@@ -347,7 +347,10 @@ def build_systems(db, tables):
             for k, c in sorted(configs.items())
         ],
     )
-    spec_scopes = lambda m: {s for s in m["scopes"] if s.startswith("spec:")}  # noqa: E731
+
+    def spec_scopes(model):
+        return {s for s in model["scopes"] if s.startswith("spec:")}
+
     meta = {"hardware_records_sha256": sha256(RECORDS), "hardware_records": str(len(records))}
     meta.update({f"systems:observations:{k}": str(v) for k, v in sorted(stats.items())})
     meta["systems:models"] = str(len(models))

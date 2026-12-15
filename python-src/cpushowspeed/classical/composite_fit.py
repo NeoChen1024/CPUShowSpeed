@@ -41,22 +41,22 @@ DERIVED = Path("data/derived/classic")
 RESEARCH = Path("research/data/classic")
 
 
-def accepted_pairings(rows, scaling=False):
+def accepted_pairings(rows):
     index = defaultdict(list)
-    for p in pairings(rows, scaling):
+    for p in pairings(rows):
         if p["scores"]:
             index[p["target"].result_id].append(p)
     return index
 
 
-def composite_rows(rows, targets, cohorts=COHORTS, scaling=False):
+def composite_rows(rows, targets, cohorts=COHORTS):
     """One row per target result, target metric, cohort and pattern of two or three benchmark families.
 
     Each metric's value is the median over the target's accepted pairings, so repeated
     classical rows of one system do not multiply into separate tuples. A result that
     reports SPECint92 is not also used through its SPECint89 estimate.
     """
-    index = accepted_pairings(rows, scaling)
+    index = accepted_pairings(rows)
     out = []
     for t in rows:
         for metric in targets:

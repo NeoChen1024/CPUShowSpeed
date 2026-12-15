@@ -10,6 +10,8 @@ from pathlib import Path
 import numpy as np
 from cpushowspeed.classical.network_model import metric_weights
 
+SCENARIO = "linear_clock"
+COHORT = "with_spec89"
 OPTIONS = {
     "dhrystone_1_1": ("Dhrystone:v1.1_DMIPS", "DMIPS"),
     "dhrystone_2_1": ("Dhrystone:v2.1_DMIPS", "DMIPS"),
@@ -58,7 +60,7 @@ _BUNDLES = {}
 BUNDLE_FILES = ("prediction-calibration.json", "coefficients.csv", "coefficient-log-draws.npz")
 
 
-def load_bundle(calibration_dir, scenario, cohort):
+def load_bundle(calibration_dir):
     """The verified calibration of one scenario/cohort: (manifest, manifest sha256, metrics, rows by metric, draws)."""
     manifest_path = calibration_dir / "prediction-calibration.json"
     if not manifest_path.exists():
@@ -67,7 +69,7 @@ def load_bundle(calibration_dir, scenario, cohort):
         stats = tuple((st.st_mtime_ns, st.st_size, st.st_ino) for st in (os.stat(calibration_dir / n) for n in BUNDLE_FILES))
     except FileNotFoundError:
         stats = None
-    key = (str(Path(calibration_dir).resolve()), scenario, cohort, stats)
+    key = (str(Path(calibration_dir).resolve()), stats)
     if stats is not None and key in _BUNDLES:
         return _BUNDLES[key]
     manifest = json.loads(manifest_path.read_text())
@@ -83,7 +85,7 @@ def load_bundle(calibration_dir, scenario, cohort):
         files[name] = (calibration_dir / name).read_bytes()
         if hashlib.sha256(files[name]).hexdigest() != manifest["files"][name]:
             raise ValueError(f"calibration file changed: {name}; rebuild the calibration bundle")
-    runs = [r for r in manifest["runs"] if (r["scenario"], r["cohort"]) == (scenario, cohort)]
+    runs = [r for r in manifest["runs"] if (r["scenario"], r["cohort"]) == (SCENARIO, COHORT)]
     if len(runs) != 1:
         raise ValueError("expected one matching scenario/cohort calibration")
     run = runs[0]
@@ -96,7 +98,7 @@ def load_bundle(calibration_dir, scenario, cohort):
     rows = [
         r
         for r in csv.DictReader(io.StringIO(files["coefficients.csv"].decode("utf-8-sig")))
-        if (r["scenario"], r["cohort"]) == (scenario, cohort)
+        if (r["scenario"], r["cohort"]) == (SCENARIO, COHORT)
     ]
     bymetric = {r["metric"]: r for r in rows}
     expected_units = dict(OPTIONS.values())
@@ -121,7 +123,7 @@ def load_bundle(calibration_dir, scenario, cohort):
     return bundle
 
 
-def predict_scores(scores, calibration_dir, scenario="linear_clock", cohort="with_spec89"):
+def predict_scores(scores, calibration_dir):
     """Inputs are already expressed in their named units at the target clock."""
     if not scores:
         raise ValueError("provide at least one classical benchmark score")
@@ -129,7 +131,7 @@ def predict_scores(scores, calibration_dir, scenario="linear_clock", cohort="wit
     if set(scores) - known:
         raise ValueError("unsupported metric: " + ", ".join(sorted(set(scores) - known)))
     scores = {m: positive(v, m) for m, v in scores.items()}
-    manifest, manifest_sha256, metrics, bymetric, intercepts, exponents = load_bundle(calibration_dir, scenario, cohort)
+    manifest, manifest_sha256, metrics, bymetric, intercepts, exponents = load_bundle(calibration_dir)
     if not set(scores) <= set(metrics):
         raise ValueError("requested metric not uniquely calibrated")
     weights = metric_weights(scores)
@@ -166,8 +168,8 @@ def predict_scores(scores, calibration_dir, scenario="linear_clock", cohort="wit
         evidence_class="model_prediction_not_reported_SPEC_result",
         vaxen=point,
         vaxen_ci95=dict(low=low, high=high),
-        scenario=scenario,
-        cohort=cohort,
+        scenario=SCENARIO,
+        cohort=COHORT,
         components=components,
         family_weighting="equal families, equal variants within each available family",
         confidence_level=0.95,

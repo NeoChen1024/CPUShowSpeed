@@ -29,7 +29,7 @@ def list_browsing(suffix=""):
 </form>"""
 
 
-def render_html(rows, output, title=TITLE, lineage=None, calculator=None):
+def render_html(rows, output, lineage=None, calculator=None):
     fields = "record_id quantity resource_warning runtime_resources hardware_context resource_basis reported_cpu_count cores_per_chip input_configurations estimate_kind system_id mix_combination source_record_ids benchmark_sources configuration_id route system cpu clock_mhz os configuration scores year year_low year_high date_method date_notes date_sources vaxen ci95_low ci95_high mode measurement_scope chips cores threads_per_core copies_min copies_max calibration_route uncertainty_scope limitation source_url reported_unit evidence_class source_locator generation reported_score benchmark_id calibration_scenario".split()
     output.parent.mkdir(parents=True, exist_ok=True)
     worker = browser_worker_source()
@@ -43,7 +43,7 @@ def render_html(rows, output, title=TITLE, lineage=None, calculator=None):
         display.append({k: json.dumps(v, ensure_ascii=False) if isinstance(v, (dict, list)) else v for k, v in record.items()})
     data = export.table("timeline", display)
     page = (
-        PAGE.replace("__TITLE__", escape(title))
+        PAGE.replace("__TITLE__", escape(TITLE))
         .replace("__THEME_STYLE__", themes.stylesheet())
         .replace("__THEME_INIT__", themes.INIT_SCRIPT)
         .replace("__THEME_PICKER__", themes.picker())

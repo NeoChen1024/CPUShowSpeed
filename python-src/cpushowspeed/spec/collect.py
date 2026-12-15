@@ -88,10 +88,10 @@ def track(section: str) -> str:
     return f"{kind}-{mode}"
 
 
-def fetch(url: str, attempts: int = 3) -> tuple[bytes, str]:
+def fetch(url: str) -> tuple[bytes, str]:
     if urlparse(url).hostname not in {"www.spec.org", "spec.org", "www.netlib.org", "netlib.org"}:
         raise ValueError(f"unexpected host: {url}")
-    for attempt in range(attempts):
+    for attempt in range(3):
         try:
             with urlopen(Request(url, headers={"User-Agent": USER_AGENT}), timeout=45) as response:
                 if urlparse(response.url).hostname not in {"www.spec.org", "spec.org", "www.netlib.org", "netlib.org"}:
@@ -100,10 +100,9 @@ def fetch(url: str, attempts: int = 3) -> tuple[bytes, str]:
         except (HTTPError, URLError, TimeoutError) as exc:
             if isinstance(exc, HTTPError) and exc.code not in {429, 500, 502, 503, 504}:
                 raise
-            if attempt == attempts - 1:
+            if attempt == 2:
                 raise
             time.sleep(2**attempt)
-    raise AssertionError("unreachable")
 
 
 def save_raw(path: Path, body: bytes, url: str, content_type: str) -> None:

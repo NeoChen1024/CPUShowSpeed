@@ -189,8 +189,8 @@ def analyze(database: Path, research_dir: Path = RESEARCH, fit_dir: Path = DERIV
 
 
 @lru_cache(None)
-def _intervals(path: Path = INTERVALS) -> dict:
-    with path.open(newline="", encoding="utf-8") as stream:
+def _intervals() -> dict:
+    with INTERVALS.open(newline="", encoding="utf-8") as stream:
         return {(r["generation"], r["mode"]): r for r in csv.DictReader(stream)}
 
 

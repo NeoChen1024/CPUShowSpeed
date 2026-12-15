@@ -38,11 +38,11 @@ from cpushowspeed.parallel import jobs_option, pmap
 from cpushowspeed.research_io import code_hashes, write_csv
 
 
-def ci95(log_draws, chunk=1000):
+def ci95(log_draws):
     """Percentile CI95 of exp(draws) for each row of draws, computed in row blocks."""
     out = []
-    for i in range(0, len(log_draws), chunk):
-        q = np.quantile(np.exp(np.array(log_draws[i : i + chunk])), [0.025, 0.975], axis=1)
+    for i in range(0, len(log_draws), 1000):
+        q = np.quantile(np.exp(np.array(log_draws[i : i + 1000])), [0.025, 0.975], axis=1)
         out.extend(zip(q[0].tolist(), q[1].tolist()))
     return out
 

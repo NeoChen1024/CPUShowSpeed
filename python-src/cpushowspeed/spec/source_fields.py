@@ -45,10 +45,10 @@ def disclosure(raw_dir, url, generation, track):
     return _DISCLOSURES[key]
 
 
-def prefetch(keys, jobs=None):
+def prefetch(keys):
     """Parse the not yet loaded disclosures of (raw_dir, url, generation, track) keys in worker processes."""
     missing = list(dict.fromkeys(k for k in ((str(r), u, g, t) for r, u, g, t in keys) if k not in _DISCLOSURES))
-    _DISCLOSURES.update(zip(missing, pmap(_load, missing, JOBS if jobs is None else jobs, chunksize=64)))
+    _DISCLOSURES.update(zip(missing, pmap(_load, missing, JOBS, chunksize=64)))
 
 
 def collect_integer(raw_dir: Path, track: str) -> dict[str, list[Result]]:

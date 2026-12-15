@@ -1,5 +1,6 @@
 import json
 import unittest
+from unittest.mock import patch
 
 from click.testing import CliRunner
 from cpushowspeed.classic_bench import ISSUE_BODY_LIMIT, bench, issue_title, render_issue
@@ -74,7 +75,8 @@ class RenderIssueTests(unittest.TestCase):
 
     def test_oversized_json_is_left_for_attachment(self):
         doc = document()
-        body, embedded = render_issue(doc, "run.json", limit=500)
+        with patch("cpushowspeed.classic_bench.ISSUE_BODY_LIMIT", 500):
+            body, embedded = render_issue(doc, "run.json")
         self.assertFalse(embedded)
         self.assertNotIn("```json", body)
         self.assertIn("`run.json.gz` is attached instead", body)
