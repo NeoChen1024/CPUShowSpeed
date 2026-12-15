@@ -1,0 +1,41 @@
+# CPUShowSpeed NOTICE
+
+## Project code
+
+The project's own source code is licensed under the MIT License; see `LICENSE`.
+
+## Third-party components
+
+Third-party components retain their own licenses and provenance:
+
+- `third-party/hyparquet` — MIT; see `third-party/hyparquet/LICENSE`.
+- `third-party/fzstd` — MIT; see `third-party/fzstd/LICENSE`.
+- `third-party/98.css` — MIT; see `third-party/98.css/LICENSE`.
+- `third-party/system.css` — MIT; see `third-party/system.css/LICENSE`.
+- `third-party/glasstty` — public domain dedication; see `third-party/glasstty/LICENSE`.
+- `third-party/nlohmann-json` — MIT; see `third-party/nlohmann-json/LICENSE.MIT`.
+- `third-party/fzstd-browser` — vendored fzstd 0.1.1, MIT; see `LICENSE` and `provenance.json` inside that directory.
+- `third-party/timeline-decoder` — bundled decoder built from hyparquet and fzstd; upstream MIT license texts are embedded in `decoder.js` and recorded in `provenance.json`.
+- `third-party/Chandra-LICENSE.txt` and `third-party/Infinity-Parser2-LICENSE.txt` — Apache-2.0 license texts referenced by the document-extraction documentation; the local adapters are independently implemented.
+
+## Archived sources and research data
+
+- `classic-benchs/original/` contains byte-identical historical copies of the
+  Dhrystone, Whetstone and LINPACK benchmark sources. The files carry no license
+  or copyright notice of their own. Authorship, retrieval locations and hashes
+  are recorded in `classic-benchs/original/README.md`; no license is asserted
+  over these upstream works. The modified, buildable copies alongside them
+  derive from the same sources.
+- `research/data/classic/pdf-extraction/` contains reviewed transcriptions and
+  extraction records from vendor and third-party documents. The original
+  documents remain under their publishers' rights; page, hash and source
+  provenance are retained for research verification.
+- `inventories/` contains file lists, OCR selection metadata and search records
+  rather than full source documents. Local PDFs and raw OCR storage are not
+  tracked.
+- Raw downloads and derived datasets (`data/raw/`, `data/derived/`) are kept
+  outside Git. Local-only archives such as the SPEC89 snapshot are not
+  distributed with this repository; citations, hashes and derived summaries
+  remain where present.
+- Research prose and derived numerical tables are provided for research and
+  citation. Rights in the underlying source publications are unchanged.

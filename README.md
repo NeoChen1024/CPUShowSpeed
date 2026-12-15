@@ -86,6 +86,7 @@ or a classical score subset to VAXen with calibration CI95; see the
 
 ## License
 
-Project code is released under the [MIT License](LICENSE). Third-party submodules
-and archived source material keep their own provenance and terms; see
-`third-party/` and [classic-benchs/original](classic-benchs/original/README.md).
+Project code is released under the [MIT License](LICENSE). Third-party
+components, archived source material and local-only data boundaries are
+described in [NOTICE](NOTICE). Citation metadata is in
+[CITATION.cff](CITATION.cff).

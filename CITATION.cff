@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use CPUShowSpeed or its derived datasets, please cite this repository."
+title: "CPUShowSpeed: historical CPU performance in VAXen units"
+type: software
+authors:
+  - given-names: Neo
+    family-names: Chen
+version: "0.1.0"
+date-released: "2026-12-15"
+repository-code: "https://github.com/NeoChen1024/CPUShowSpeed"
+url: "https://github.com/NeoChen1024/CPUShowSpeed"
+license: MIT
+abstract: "Research tools and source-checked datasets for converting published historical CPU benchmark results to a common VAXen scale."
+keywords:
+  - CPU benchmarks
+  - SPEC
+  - VAXen
+  - historical computer performance
