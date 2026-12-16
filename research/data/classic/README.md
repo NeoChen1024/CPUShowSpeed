@@ -22,6 +22,16 @@ column (Whetstone uses MWIPS/MHz * 1000). Empty fields mean unspecified.
 These curated files remain separate from model inputs pending integration and
 variant/configuration review; no fitted coefficients were changed.
 
+`mix-study/ibm-1401-core-timings.csv` contains the first extracted slice of
+IBM 1401/1460 instruction timing formulas from the Chandra DocIR of Form
+A24-6447-0 (PDF pp. 5–7 and 23): 27 core arithmetic, branch/compare,
+data-moving, misc and multiply/divide rows with the page-4 symbol key
+`N = 0.0115 ms` (1401) / `0.006 ms` (1460). It is OCR-derived with
+`verification=ocr_table_extracted_pending_pdf_visual_check` and
+`fit_eligible=false`; Move Characters and Edit plus Multiply/Divide have no
+captured timing formula, and no direct bitwise logical instruction appears in
+the Logic Instructions section.
+
 `overlap-coverage.csv` and `overlap-audit.json` are compact outputs of
 `cpushowspeed classic parse-sources` (copies of `source-coverage.csv` and
 `audit.json`). Full records remain in the ignored derived output directory and

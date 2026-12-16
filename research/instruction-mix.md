@@ -48,6 +48,25 @@ routines or different precisions; KIPS/1000 is not DMIPS or SPEC throughput.
 The earliest positive table years are 1954 (IBM 650, ICL 1202), chronology leads
 only. The PDP 8E row's 1968 date does not overwrite PDP-8/E chronology.
 
+### IBM 1401 ADP pilot (in progress)
+
+The first 1950s–1960s ADP pilot extracts the IBM 1401/1460 instruction timing
+formulas from Form A24-6447-0 (Chandra DocIR, PDF pp. 5–7 and 23) into
+[ibm-1401-core-timings.csv](data/classic/mix-study/ibm-1401-core-timings.csv):
+27 core arithmetic, branch/compare, data-moving, miscellaneous and
+multiply/divide rows. Page 4 defines system cycle `N = 0.0115 ms` for 1401
+and `0.006 ms` for 1460; formulas also depend on instruction length `L_I`,
+field lengths `L_A`, `L_B`, `L_W`, clear length `L_X`, word marks, indexing and
+recomplement/complement cases.
+
+The extraction is OCR-mediated and pending visual verification against the
+original PDF pages; `fit_eligible=false`. Three source gaps remain before an
+ADP calculation: Move Characters and Edit (`MCE`) has no timing formula in the
+OCR table, Multiply/Divide (`M`/`D`) timing is not captured on p. 23, and the
+"Logic Instructions" section contains branch/compare operations rather than a
+direct bitwise logical instruction, so the ADP Logical category mapping still
+needs an explicit source-checked decision.
+
 ## Pairing with classical results
 
 Mix results pair with classical results of the whole classical inventory in two
