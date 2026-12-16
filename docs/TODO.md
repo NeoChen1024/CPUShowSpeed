@@ -46,10 +46,13 @@ owning document as work lands; remove superseded items.
 - [ ] Finish Chandra OCR publication of CHM 102749954 dense raw-table pages
   11/15/17/18/19 (needs larger model context or page splitting; the relevant
   hardware and score pages are already extracted).
-- [ ] Pilot open multi-architecture benchmark sources (OpenBenchmarking/
-      Phoronix, Geekbench Browser, Blender Open Data, vendor/architecture
-      reports) as a separate auxiliary track for architectures and generations
-      missing from official SPEC overlaps.
+- [x] Pilot OpenBenchmarking/Phoronix download and normalization:
+      latest-120 and targeted-test batches downloaded; CoreMark, 7-Zip and
+      Simdjson pilot slice produced by
+      `cpushowspeed benchmarks openbenchmarking-pilot`.
+- [ ] Extend the auxiliary benchmark pilot to Geekbench Browser API,
+      Blender Open Data and vendor/architecture reports; decide source terms
+      and whether normalized pilot outputs become tracked data.
 
 - [ ] Refit the CPU2026 edge as its published integer-rate cohort grows, and
       seek independent nonadjacent or three-suite overlaps for a cycle check.

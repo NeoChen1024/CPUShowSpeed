@@ -1,6 +1,7 @@
 """Command-line entry point for CPUShowSpeed."""
 
 import click
+from cpushowspeed.benchmarks.openbenchmarking import benchmarks
 from cpushowspeed.classic_bench import bench
 from cpushowspeed.classical.collect import classic
 from cpushowspeed.classical.composite_fit import composite_fit, spec89_fit
@@ -79,3 +80,4 @@ mix.add_command(mix_bridge)
 mix.add_command(mix_network_fit)
 cli.add_command(mix)
 cli.add_command(bench)
+cli.add_command(benchmarks)
