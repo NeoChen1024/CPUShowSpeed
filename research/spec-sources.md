@@ -291,3 +291,54 @@ clock, chip count and memory; the other is the SGI NC record
 absorbs the naming differences above); equal RAM is required for `hardware_near`,
 while `hardware_near_memory_capacity` admits capacity differences only when
 cache, DIMM slots/speed and rank also agree.
+
+## Excluded candidate review (2026-12-16)
+
+`uv run cpushowspeed spec review-candidates` reviewed all 679 pairs excluded by
+the automatic hardware tiers from `data/derived/spec/hardware-audit/candidate-pair-details.csv`;
+outputs are summarized in
+[candidate-review-summary.csv](data/spec/hardware-audit/candidate-review-summary.csv)
+and
+[candidate-review-priority.csv](data/spec/hardware-audit/candidate-review-priority.csv).
+No production fit input or hardware tier changed.
+
+| Disposition | Pairs |
+| --- | ---: |
+| Keep excluded: clock difference | 193 |
+| Keep excluded: memory slots/speed unconfirmed | 138 |
+| Keep excluded: memory rank difference | 88 |
+| Keep excluded: multiple hardware differences | 210 |
+| Keep excluded: core/thread topology difference | 36 |
+| Manual identity review required | 14 |
+
+Key findings:
+- **Clock mismatches:** CPU92→CPU95 speed has 81 rows (59 clock-only) and
+  CPU95→CPU2000 speed has 72 rows (6 clock-only). Median old/new clock ratio
+  is 0.866 (range 0.500–1.778). All remain excluded from equal-clock tiers;
+  79 clock-only pairs are isolated in
+  `data/derived/spec/hardware-audit/clock-scaling-candidates.csv` for a future
+  clock-scaling study.
+- **CPU2000→CPU2006:** 177 candidates. Cache differs in 167 and agrees in 10;
+  memory rank agrees in all 177, so there are no rank-different CPU2000→CPU2006
+  rows. 137 have memory plus another mismatch, 28 differ in clock, 8 are
+  cache-same memory-configuration candidates and 4 are identity candidates;
+  the 12 identity/memory-configuration rows are listed in the priority CSV.
+- **CPU2017→CPU2026:** 51 candidates, 22 with thread/core topology mismatch
+  (17 `review_topology` plus 5 memory+threads), all kept excluded.
+- **Memory-rank-different candidates:** 88 total (CPU2006→CPU2017: 38 rate +
+  33 speed; CPU2017→CPU2026: 13 rate + 4 speed), kept excluded because rank
+  differs.
+- **Non-x86 candidates:** 126 rows — SPARC 40, Alpha 38, PA-RISC 17, POWER 13,
+  MIPS 11, Itanium 7. They receive the same exclusion dispositions and remain
+  available for architecture-specific review.
+
+| Review scope | Pairs |
+| --- | ---: |
+| CPU2000→CPU2006 | 177 |
+| CPU2017→CPU2026 topology | 22 |
+| CPU92→CPU95 speed clock mismatch | 81 |
+| CPU95→CPU2000 speed clock mismatch | 72 |
+| Memory rank difference | 88 |
+| Non-x86 candidate (outside the scopes above) | 79 |
+| Memory-capacity configuration review | 126 |
+| Other / other clock mismatch | 34 |

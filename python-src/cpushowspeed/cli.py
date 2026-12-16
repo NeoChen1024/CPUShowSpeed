@@ -21,6 +21,7 @@ from cpushowspeed.mix.network_fit import mix_network_fit
 from cpushowspeed.mix.ocr_evidence import mix_evidence
 from cpushowspeed.research_registry import research
 from cpushowspeed.spec89.cli import spec89
+from cpushowspeed.spec.candidate_review import review_candidates_command
 from cpushowspeed.spec.chain_cli import chain
 from cpushowspeed.spec.collect import spec
 from cpushowspeed.spec.cpu92_rate import cpu92_rate_parse_command
@@ -54,6 +55,7 @@ spec.add_command(audit_fields)
 spec.add_command(fetch_resources)
 spec.add_command(audit_hardware)
 spec.add_command(audit_candidates)
+spec.add_command(review_candidates_command)
 cli.add_command(spec)
 cli.add_command(spec89)
 cli.add_command(chain)

@@ -9,12 +9,14 @@ owning document as work lands; remove superseded items.
       hardware detail table covering cache, RAM, chips/cores/threads, copies,
       OS/compiler/flags; quantify missing fields per generation before expanding
       bridge fits.
-- [ ] Review remaining candidate pairs excluded by the hardware-tier rules:
-      CPU92→CPU95 and CPU95→CPU2000 speed clock mismatches (mostly genuine clock
-      differences; consider a separate clock-scaling study), CPU2000→CPU2006
-      cache/identity and rank-different memory candidates, CPU2017→CPU2026 thread
-      mismatches, and non-x86 SPARC, POWER, Itanium, Alpha, PA-RISC and MIPS
-      candidates.
+- [x] Review remaining candidate pairs excluded by the hardware-tier rules with
+      `cpushowspeed spec review-candidates` (679 pairs dispositioned; no
+      automatic admissions; non-x86 candidates retained for architecture review).
+- [ ] Manually verify the 12 CPU2000→CPU2006 priority candidates (4 identity and
+      8 cache-same memory-configuration rows) before updating aliases or memory
+      rules.
+- [ ] Evaluate the 79 pure clock-only candidate pairs in a separate
+      clock-scaling study before admitting them to any equal-clock fit.
 - [x] Build the local SPEC89/92 system, hardware-field and bridge-candidate
       backlog with `cpushowspeed spec89 audit-backlog`.
 - [x] Review recovered SPEC89→SPEC92 bridge candidates and run source-cohort

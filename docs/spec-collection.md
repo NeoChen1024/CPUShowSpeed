@@ -137,6 +137,14 @@ pair exports from `data/derived/spec/fitting/` with that detail table and writes
 and processor-identity differences, compares cache strings and memory
 slots/speed, and flags memory-capacity-only candidates for review.
 
+`uv run cpushowspeed spec review-candidates` reads
+`candidate-pair-details.csv`, assigns architecture/scope/disposition fields,
+and writes `candidate-review-details.csv`, `candidate-review-summary.csv`,
+`candidate-review-priority.csv`, `clock-scaling-candidates.csv` and
+`summary.json` under `data/derived/spec/hardware-audit/`; compact summary and
+priority CSVs are also written to `research/data/spec/hardware-audit/`. It does
+not change production fit inputs or admit any candidate automatically.
+
 Production rate and speed fits admit `hardware_near_memory_capacity` alongside
 `hardware_near` for pairs with the same CPU, clock, chips, cores/threads, cache
 and DIMM slots/speed/rank where only memory capacity differs. The
