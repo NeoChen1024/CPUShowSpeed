@@ -1,0 +1,8 @@
+category,weight,timing_id,mapping_note,field_length_digits,core_cycle_us,instruction_time_us,weighted_time_us,source_formula
+Fixed Point Add/Subtract,0.31,ibm1620-add,four-digit add/subtract; no recomplement,4,10.0,125.0,38.75,T=10*(6.5+0.5*D_Q+D_P)
+Fixed Point Multiply,0.013,ibm1620-multiply,four-digit fields; zero digits in multiplier = 0,4,10.0,840.0,10.92,T=10*(16+D_Q+4*L_Z+4*D_P*(D_Q-L_Z))
+Fixed Point Divide,0.006,ibm1620-divide,divide only; dividend already in product area,4,10.0,2160.0,12.96,T=10*(6+13.5*Q_T+9.75*D_V*Q_T)
+Branch,0.35,ibm1620-branch,unconditional Branch B-49,4,10.0,40.0,14.0,T=40
+Compare,0.062,ibm1620-compare-like-signs,like-sign comparison with four-digit fields,4,10.0,125.0,7.75,T=10*(6.5+0.5*D_Q+D_P)
+Transfer 8 characters,0.205,ibm1620-transmit-field,Transmit Field with D_Q=8,4,10.0,185.0,37.925,T=10*(6.5+1.5*D_Q) average
+Logical,0.054,ibm1620-branch,proxy: unconditional branch; no native bitwise logical instruction,4,10.0,40.0,2.16,T=40

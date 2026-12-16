@@ -1,0 +1,25 @@
+{
+  "machine": "IBM 1620 Model 2",
+  "core_cycle_us": 10.0,
+  "weight_source": "research/data/classic/mix-study/weights.csv",
+  "timing_source": "research/data/classic/mix-study/ibm-1620-model2-core-timings.csv",
+  "baseline_assumptions": {
+    "field_length_digits": 4,
+    "logical_proxy": "branch",
+    "add_subtract_recomplement": false,
+    "divide_with_load_dividend": false,
+    "divide_dividend_digits_assumed": 8,
+    "multiply_zero_digits_assumed": 0,
+    "compare_like_signs": true,
+    "transfer_characters": 8,
+    "architecture_factor": 1.0
+  },
+  "baseline_weighted_time_us": 124.465,
+  "baseline_kips": 8.034387177118065,
+  "longbottom_adp_kips": 8.1,
+  "longbottom_implied_time_us": 123.4567901234568,
+  "baseline_delta_vs_longbottom_pct": -0.8100348503942589,
+  "uses_native_bitwise_logical": false,
+  "fit_eligible": false,
+  "note": "Analytic manual reconstruction; Longbottom does not publish operand lengths, quotient assumptions or architecture factor for this row."
+}

@@ -18,6 +18,7 @@ from cpushowspeed.documents.ocr import ocr_command
 from cpushowspeed.documents.table_views import render_tables_command
 from cpushowspeed.mix.classical_fit import mix_bridge
 from cpushowspeed.mix.ibm1401_adp import mix_ibm1401_adp
+from cpushowspeed.mix.ibm1620_adp import mix_ibm1620_adp
 from cpushowspeed.mix.inventory import mix_inventory
 from cpushowspeed.mix.network_fit import mix_network_fit
 from cpushowspeed.mix.ocr_evidence import mix_evidence
@@ -80,6 +81,7 @@ mix.add_command(mix_evidence)
 mix.add_command(mix_bridge)
 mix.add_command(mix_network_fit)
 mix.add_command(mix_ibm1401_adp)
+mix.add_command(mix_ibm1620_adp)
 cli.add_command(mix)
 cli.add_command(bench)
 cli.add_command(benchmarks)

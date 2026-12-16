@@ -82,6 +82,34 @@ remains an analytic reconstruction (`fit_eligible=false`). IBM 1401 has no
 native bitwise logical instruction, so Logical uses an explicit proxy; optional
 peripheral I/O branches on PDF pp.8–24 remain outside the CPU-core extraction.
 
+### IBM 1620 Model 2 ADP pilot (in progress)
+
+For the second early ADP target, the IBM 1620 Model 2 instruction timing table
+is in
+[ibm-1620-model2-core-timings.csv](data/classic/mix-study/ibm-1620-model2-core-timings.csv):
+15 core rows from *IBM 1620 Central Processing Unit Model 2* Form A26-5781-2
+(November 1965, PDF pp. 29–31, 34, 37–39, 41, 44–45). The manual states a
+10 µs core readout cycle and gives formulas for Add (`T=10(6.5+0.5D_Q+D_P)`),
+Multiply (`T=10(16+D_Q+4L_Z+4D_P(D_Q-L_Z))`), Divide
+(`T=10(6+13.5Q_T+9.75D_V Q_T)` with average quotient digit 4.5), Compare,
+Branch and Transmit instructions. The extraction is text-layer mediated and
+pending visual check; `fit_eligible=false`.
+
+`uv run cpushowspeed mix ibm1620-adp` produces
+[ibm-1620-adp-baseline.csv](data/classic/mix-study/ibm-1620-adp-baseline.csv),
+[ibm-1620-adp-sensitivity.csv](data/classic/mix-study/ibm-1620-adp-sensitivity.csv)
+and
+[ibm-1620-adp-summary.json](data/classic/mix-study/ibm-1620-adp-summary.json).
+The working baseline (4-digit fields, no Add/Subtract recomplement, Divide
+without separate Load Dividend, zero digits in the multiplier, like-sign
+Compare, Transmit Field with `D_Q=8`, Branch proxy for Logical, architecture
+factor 1.0) gives 124.465 µs and **8.034 KIPS**, versus Longbottom's IBM 1620
+Model 2 ADP value 8.1 (-0.81%). Sensitivity over 2–8 digits, branch/compare
+logical proxy, recomplement and Divide-with-Load-Dividend spans 4.19–10.19
+KIPS at factor 1.0. As with IBM 1401, no native bitwise logical instruction
+exists, and the unpublished Longbottom assumptions remain an explicit
+limitation.
+
 ## Pairing with classical results
 
 Mix results pair with classical results of the whole classical inventory in two
