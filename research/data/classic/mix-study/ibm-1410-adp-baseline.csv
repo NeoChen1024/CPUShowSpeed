@@ -1,0 +1,8 @@
+category,weight,timing_id,mapping_note,field_length_chars,core_cycle_us,instruction_cycles,instruction_time_us,weighted_cycles,weighted_time_us,source_formula
+Fixed Point Add/Subtract,0.31,ibm1410-add-two-fields,three-character fields; two-address instruction; no recomplement,3,4.5,19.5,87.75,6.045,27.2025,T = 4.5 * (L + 1 + E + A + 1.5 * B + 1.5 * R * B)
+Fixed Point Multiply,0.013,ibm1410-multiply,three-character multiplier and multiplicand; approximate manual formula,3,4.5,114.0,513.0,1.482,6.669,T ~ 4.5 * (L + 1 + E + 2.5 * M + (2.5 * M + 1.5) * (2.5 * A + 3))
+Fixed Point Divide,0.006,ibm1410-divide,three-character divisor and quotient; approximate manual formula,3,4.5,216.75,975.375,1.3005,5.85225,T ~ 4.5 * (L + 1 + E + 6.5 * Q * (A + 1.5 * (A + 2)))
+Branch,0.35,ibm1410-branch-unconditional,unconditional branch with L=7,3,4.5,9.0,40.5,3.15,14.174999999999999,T = 4.5 * (L + 2)
+Compare,0.062,ibm1410-compare,three-character A and B fields; L=11,3,4.5,18.0,81.0,1.116,5.022,T = 4.5 * (L + 1 + A + B)
+Transfer 8 characters,0.205,ibm1410-move-data,eight-character A and B fields; basic move instruction with L=12,3,4.5,33.0,148.5,6.765,30.4425,T = 4.5 * (L + 1 + A + 1.5 * B)
+Logical,0.054,ibm1410-branch-unconditional,proxy: unconditional branch; IBM 1410 has no native bitwise logical instruction,3,4.5,9.0,40.5,0.486,2.187,T = 4.5 * (L + 2)

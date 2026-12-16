@@ -110,6 +110,38 @@ KIPS at factor 1.0. As with IBM 1401, no native bitwise logical instruction
 exists, and the unpublished Longbottom assumptions remain an explicit
 limitation.
 
+### IBM 1410 ADP pilot (in progress)
+
+The IBM 1410 timing table is in
+[ibm-1410-core-timings.csv](data/classic/mix-study/ibm-1410-core-timings.csv):
+13 core rows from *IBM 1410 Principles of Operation*, Form A22-0526-3 (PDF
+pp. 17–20, 23, 25, 27–28, 31, 36), with Figure 7 symbol definitions on PDF
+p. 12 and a 4.5 µs core cycle. The extracted instructions include two-field
+Add/Subtract (`T = 4.5(L+1+E+A+1.5B+1.5RB)`), Multiply
+(`T ~ 4.5[L+1+E+2.5M+(2.5M+1.5)(2.5A+3)]`), Divide
+(`T ~ 4.5{L+1+E+6.5Q[A+1.5(A+2)]}`), Branch (`T = 4.5(L+2)`), Compare
+(`T = 4.5(L+1+A+B)`), Move Characters (`T = 4.5(L+1+A+1.5B)`), Move
+Characters and Edit, and Clear Storage. Multiply and Divide are marked
+approximate because the manual uses `~` for those formulas. The PDF is
+Chandra-OCR'd locally; rows are `fit_eligible=false`.
+
+`uv run cpushowspeed mix ibm1410-adp` produces
+[ibm-1410-adp-baseline.csv](data/classic/mix-study/ibm-1410-adp-baseline.csv),
+[ibm-1410-adp-sensitivity.csv](data/classic/mix-study/ibm-1410-adp-sensitivity.csv)
+and
+[ibm-1410-adp-summary.json](data/classic/mix-study/ibm-1410-adp-summary.json).
+The working baseline uses 3-character fields, 11-character two-address
+instructions, 7-character Branch, 12-character Move, no Accelerator feature,
+no Add/Subtract recomplement, a Branch proxy for Logical (the 1410 has no
+direct bitwise logical instruction in this core set) and architecture factor
+1.0. It gives 20.3445 weighted cycles = 91.550 µs and **10.923 KIPS**, versus
+Longbottom's IBM 1410 ADP value 11.0 (-0.70%). Sensitivity over 2–8
+characters, branch/compare Logical proxy and Add/Subtract recomplement spans
+5.43–12.17 KIPS at factor 1.0. Longbottom does not publish the operand
+lengths, multiply/divide setup assumptions or architecture factor, so this
+remains an analytic reconstruction (`fit_eligible=false`), not a verified
+match.
+
 ### PDP-8/S, PDP-8/E and PDP-7 ADP pilots (in progress)
 
 Three PDP timing tables were extracted into the mix-study directory:

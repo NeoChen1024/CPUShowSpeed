@@ -1,0 +1,32 @@
+{
+  "machine": "IBM 1410",
+  "core_cycle_us": 4.5,
+  "weight_source": "research/data/classic/mix-study/weights.csv",
+  "timing_source": "research/data/classic/mix-study/ibm-1410-core-timings.csv",
+  "baseline_assumptions": {
+    "field_length_chars": 3,
+    "logical_proxy": "branch",
+    "add_subtract_recomplement": false,
+    "multiply_multiplier_length": 3,
+    "multiply_multiplicand_length": 3,
+    "divide_divisor_length": 3,
+    "divide_quotient_length": 3,
+    "two_address_instruction_length": 11,
+    "branch_instruction_length": 7,
+    "move_instruction_length": 12,
+    "transfer_characters": 8,
+    "accelerator_feature": false,
+    "architecture_factor": 1.0
+  },
+  "sensitivity_kips_min_factor_1_0": 5.4339040291039895,
+  "sensitivity_kips_max_factor_1_0": 12.172558184828123,
+  "baseline_weighted_cycles": 20.344499999999996,
+  "baseline_weighted_time_us": 91.55024999999999,
+  "baseline_kips": 10.922963072192594,
+  "longbottom_adp_kips": 11.0,
+  "longbottom_implied_time_us": 90.9090909090909,
+  "baseline_delta_vs_longbottom_pct": -0.7003357073400496,
+  "uses_native_bitwise_logical": false,
+  "fit_eligible": false,
+  "note": "Analytic manual reconstruction; Longbottom does not publish operand lengths, multiply/divide assumptions or architecture factor for this row."
+}
