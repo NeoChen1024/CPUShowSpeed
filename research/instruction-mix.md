@@ -169,6 +169,32 @@ handbook does not supply complete non-EAE software multiply/divide timings,
 so that Longbottom row's assumptions remain explicitly unresolved. These
 models are analytic reconstructions, not measurements or production fit inputs.
 
+### Longbottom reconciliation and included ADP reconstructions
+
+Longbottom's page states that the calculated `1000 / weighted-average time`
+is multiplied by an architecture factor between 1.0 and 2.0, but does not
+publish a factor, operand lengths or multiply/divide assumptions per row.
+`mix adp-results` consolidates the analytic results in
+[adp-reconstruction-results.csv](data/classic/mix-study/adp-reconstruction-results.csv)
+and retains Longbottom as a secondary comparison rather than a calibration
+target:
+
+| Machine | Analytic ADP KIPS | Longbottom ADP KIPS | Implied factor | Reconciliation |
+| --- | ---: | ---: | ---: | --- |
+| IBM 1401 | 6.034 | 6.2 | 1.027 | within rounding/small-assumption range |
+| IBM 1410 | 10.923 | 11.0 | 1.007 | within rounding/small-assumption range |
+| IBM 1620 Model 2 | 8.034 | 8.1 | 1.008 | within rounding/small-assumption range |
+| PDP-8/S | 3.548 | 4.4 | 1.240 | within Longbottom's 1.0–2.0 factor range |
+| PDP-8/E software | 62.345 | 81.0 | 1.299 | within Longbottom's 1.0–2.0 factor range |
+| PDP-8/E KE8-E EAE | 92.666 | 124.0 | 1.338 | within Longbottom's 1.0–2.0 factor range |
+| PDP-7 Type 177 EAE | 113.759 | 14.0 | 0.123 | outside factor range; working hypothesis: Longbottom omitted a digit (~114) |
+
+The seven analytic rows are included as `analytic_manual_reconstruction`
+evidence with factor 1.0, not as executed benchmark measurements. The PDP-7
+row is included using the primary-source Type 177 EAE timing; Longbottom's
+14.0 remains preserved as secondary comparison evidence. This reconciliation
+does not overwrite any Longbottom value or alter the production mix network.
+
 ## Pairing with classical results
 
 Mix results pair with classical results of the whole classical inventory in two

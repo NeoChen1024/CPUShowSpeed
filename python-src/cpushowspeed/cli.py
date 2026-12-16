@@ -16,6 +16,7 @@ from cpushowspeed.documents.caption_backfill import backfill_captions_command
 from cpushowspeed.documents.inventory import documents
 from cpushowspeed.documents.ocr import ocr_command
 from cpushowspeed.documents.table_views import render_tables_command
+from cpushowspeed.mix.adp_results import mix_adp_results
 from cpushowspeed.mix.classical_fit import mix_bridge
 from cpushowspeed.mix.ibm1401_adp import mix_ibm1401_adp
 from cpushowspeed.mix.ibm1410_adp import mix_ibm1410_adp
@@ -88,6 +89,7 @@ mix.add_command(mix_ibm1620_adp)
 mix.add_command(mix_pdp8s_adp)
 mix.add_command(mix_pdp8e_adp)
 mix.add_command(mix_pdp7_adp)
+mix.add_command(mix_adp_results)
 cli.add_command(mix)
 cli.add_command(bench)
 cli.add_command(benchmarks)
