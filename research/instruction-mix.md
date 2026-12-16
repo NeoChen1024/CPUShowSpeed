@@ -58,19 +58,29 @@ miscellaneous and multiply/divide rows plus 25 CPU-core branch variants from
 pp.6 and 23. Page 4 defines system cycle `N = 0.0115 ms` for 1401 and
 `0.006 ms` for 1460; formulas also depend on instruction length `L_I`, field
 lengths `L_A`, `L_B`, `L_W`, clear length `L_X`, word marks, indexing and
-recomplement/complement cases.
+recomplement/complement cases. MCE formula `T = N(L_I+1+L_A+L_B+L_Y)` comes
+from Reference Manual A24-1403-5 p.43; Multiply `T = N(L_I+3+2L_C+5L_C L_M+7L_M)`
+and Divide `T = N(L_I+2+7L_R L_Q+8L_Q)` come from Special Feature manual
+A24-3071-2 pp.1-24/1-25; the 1961 programming guide p.171 confirms all three.
 
 The original Form A24-6447-0 PDF was downloaded locally and its BLAKE3
 (`b9d5a38e2387ff93025bfe8da3c886b227109dbce7fa19c71f829ad13c80f791`) matches
-the DocIR source. All 52 rows were checked against the PDF text layer and
-cross-checked with the DocIR; `fit_eligible=false` remains because the ADP
-calculation is not yet implemented. The PDF confirms that Move Characters and
-Edit (`MCE`, p.7) and Multiply/Divide (`M`/`D`, p.23) have no timing formula on
-those pages, and that the "Logic Instructions" section contains branch/compare
-operations rather than a direct bitwise logical instruction, so the ADP Logical
-category mapping still needs an explicit source-checked decision. Optional
-peripheral I/O branch instructions on PDF pp.8–24 remain outside this CPU-core
-extraction.
+the DocIR source. `uv run cpushowspeed mix ibm1401-adp` now evaluates 7-way
+ADP weights analytically from the timing table and writes
+[ibm-1401-adp-baseline.csv](data/classic/mix-study/ibm-1401-adp-baseline.csv),
+[ibm-1401-adp-sensitivity.csv](data/classic/mix-study/ibm-1401-adp-sensitivity.csv)
+and
+[ibm-1401-adp-summary.json](data/classic/mix-study/ibm-1401-adp-summary.json).
+The working baseline (3-character fields, `L_I=7` two-address / `L_I=4`
+branch, Multiply-Divide special feature, Logical proxied by unconditional
+branch, no add/subtract recomplement, architecture factor 1.0) yields
+14.41 weighted cycles = 165.715 µs = **6.034 KIPS**, versus Longbottom's 6.2
+(-2.67%). Sensitivity over 2–8 character fields, branch/compare logical proxy
+and recomplement choice spans 2.61–6.71 KIPS at factor 1.0; Longbottom does
+not publish its operand lengths or architecture factor for this row, so this
+remains an analytic reconstruction (`fit_eligible=false`). IBM 1401 has no
+native bitwise logical instruction, so Logical uses an explicit proxy; optional
+peripheral I/O branches on PDF pp.8–24 remain outside the CPU-core extraction.
 
 ## Pairing with classical results
 

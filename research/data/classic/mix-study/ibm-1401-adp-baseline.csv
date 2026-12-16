@@ -1,0 +1,8 @@
+category,weight,timing_id,mapping_note,field_length_chars,cycles,cycle_time_us,instruction_time_us,weighted_time_us,weighted_cycles,source_formula
+Fixed Point Add/Subtract,0.31,ibm1401-add-two,two-field add/subtract; no recomplement,3,16,11.5,184.0,57.04,4.96,no recomplement: T = 0.0115 * (L_I + 3 + L_A + L_B) ms; recomplement: T = 0.0115 * (L_I + 3 + L_A + 4*L_B) ms
+Fixed Point Multiply,0.013,ibm1401-multiply,multiply-divide special feature,3,82,11.5,943.0,12.258999999999999,1.066,T = N * (L_I + 3 + 2*L_C + 5*L_C*L_M + 7*L_M) ms
+Fixed Point Divide,0.006,ibm1401-divide,multiply-divide special feature,3,96,11.5,1104.0,6.6240000000000006,0.5760000000000001,T = N * (L_I + 2 + 7*L_R*L_Q + 8*L_Q) ms
+Branch,0.35,ibm1401-branch-unconditional,unconditional branch; L_I=4,3,5,11.5,57.5,20.125,1.75,without indexing: T = N * (L_I + 1) ms; with indexing: T = N * (L_I + 2) ms
+Compare,0.062,ibm1401-compare,word-mark compare; L_W = field length,3,14,11.5,161.0,9.982,0.868,T = N * (L_I + 1 + 2*L_W) ms
+Transfer 8 characters,0.205,ibm1401-mcw-two,"move characters, L_W=8",3,24,11.5,276.0,56.58,4.92,T = N * (L_I + 1 + 2*L_W) ms
+Logical,0.054,ibm1401-branch-unconditional,proxy: unconditional branch; no native bitwise logical instruction,3,5,11.5,57.5,3.105,0.27,without indexing: T = N * (L_I + 1) ms; with indexing: T = N * (L_I + 2) ms
