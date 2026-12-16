@@ -1,0 +1,16 @@
+{
+  "machine": "DEC PDP-7 with Type 177 EAE",
+  "weight_source": "research/data/classic/mix-study/weights.csv",
+  "timing_source": "research/data/classic/mix-study/pdp-7-core-timings.csv",
+  "baseline_assumptions": {
+    "add_mode": "average",
+    "transfer_words": 4
+  },
+  "baseline_weighted_time_us": 8.79055,
+  "baseline_kips": 113.75852477945067,
+  "longbottom_adp_kips": 14.0,
+  "longbottom_implied_time_us": 71.42857142857143,
+  "baseline_delta_vs_longbottom_pct": 712.5608912817904,
+  "fit_eligible": false,
+  "note": "Analytic manual reconstruction uses the documented Type 177 EAE average multiply/divide times because the user handbook gives no complete non-EAE software routine timing. The large gap from Longbottom's PDP7 row means its assumptions are not reproducible from this manual; fit_eligible stays false."
+}

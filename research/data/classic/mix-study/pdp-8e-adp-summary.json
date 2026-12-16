@@ -1,0 +1,21 @@
+{
+  "machine": "DEC PDP-8/E",
+  "weight_source": "research/data/classic/mix-study/weights.csv",
+  "timing_source": "research/data/classic/mix-study/pdp-8e-core-timings.csv",
+  "baseline_assumptions": {
+    "add_mode": "average",
+    "muldiv_mode": "software",
+    "compare_mode": "subtract_plus_skip",
+    "transfer_words": 8
+  },
+  "baseline_weighted_time_us": 16.0397,
+  "baseline_kips": 62.34530571020655,
+  "eae_weighted_time_us": 10.791400000000001,
+  "eae_kips": 92.66638248976035,
+  "longbottom_adp_kips": 81.0,
+  "longbottom_eae_adp_kips": 124.0,
+  "baseline_delta_vs_longbottom_pct": -23.030486777522775,
+  "eae_delta_vs_longbottom_pct": -25.269046379225525,
+  "fit_eligible": false,
+  "note": "Analytic manual reconstruction; baseline uses software multiply/divide routines at the manual's stated maxima, while the KE8-E EAE variant uses 7.4 us MUY/DVI Mode A times. Transfer assumes one 8-bit character per 12-bit word."
+}

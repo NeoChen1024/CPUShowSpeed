@@ -1,0 +1,18 @@
+{
+  "machine": "DEC PDP-8/S",
+  "weight_source": "research/data/classic/mix-study/weights.csv",
+  "timing_source": "research/data/classic/mix-study/pdp-8s-core-timings.csv",
+  "baseline_assumptions": {
+    "add_mode": "average",
+    "branch_mode": "jmp",
+    "compare_mode": "subtract_plus_skip",
+    "transfer_words": 8
+  },
+  "baseline_weighted_time_us": 281.878,
+  "baseline_kips": 3.547634082830161,
+  "longbottom_adp_kips": 4.4,
+  "longbottom_implied_time_us": 227.27272727272725,
+  "baseline_delta_vs_longbottom_pct": -19.371952662950896,
+  "fit_eligible": false,
+  "note": "Analytic manual reconstruction from the PDP-8/S users manual; transfer assumes one 8-bit character per 12-bit word, while sensitivity covers 4/6/8 words; fit_eligible stays false."
+}

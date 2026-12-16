@@ -110,6 +110,33 @@ KIPS at factor 1.0. As with IBM 1401, no native bitwise logical instruction
 exists, and the unpublished Longbottom assumptions remain an explicit
 limitation.
 
+### PDP-8/S, PDP-8/E and PDP-7 ADP pilots (in progress)
+
+Three PDP timing tables were extracted into the mix-study directory:
+[pdp-8s-core-timings.csv](data/classic/mix-study/pdp-8s-core-timings.csv)
+(12 rows, F-85S user manual, 8 µs memory cycle and 10 µs processor word time),
+[pdp-8e-core-timings.csv](data/classic/mix-study/pdp-8e-core-timings.csv)
+(14 rows, maintenance manual Table 1-1, 1974 pocket reference card and 1973
+Small Computer Handbook), and
+[pdp-7-core-timings.csv](data/classic/mix-study/pdp-7-core-timings.csv)
+(16 rows, F-75 user handbook, 1.75 µs memory cycle and Type 177 EAE). All are
+marked pending visual verification and `fit_eligible=false`.
+
+`uv run cpushowspeed mix pdp8s-adp`, `mix pdp8e-adp` and `mix pdp7-adp`
+produce baseline, sensitivity and summary files. The baseline uses one 8-bit
+character per 12-bit word for Transfer 8 characters, mean add/subtract,
+direct JMP, subtract+skip Compare and native AND Logical. PDP-8/S gives
+281.878 µs / **3.548 KIPS** (Longbottom 4.4, -19.37%); sensitivity
+4/6/8-word packing and add/branch/compare alternatives spans 3.45–4.79 KIPS.
+PDP-8/E software gives 16.0397 µs / **62.345 KIPS** (Longbottom 81, -23.03%)
+and its KE8-E EAE variant gives 10.7914 µs / **92.666 KIPS** (Longbottom
+PDP8 EAU 124, -25.27%); sensitivity spans 60.93–88.85 and 89.58–166.48 KIPS
+respectively. The PDP-7 Type 177 EAE baseline gives 8.79055 µs / **113.759
+KIPS**, which cannot be reconciled with Longbottom's PDP7 row of 14; the
+handbook does not supply complete non-EAE software multiply/divide timings,
+so that Longbottom row's assumptions remain explicitly unresolved. These
+models are analytic reconstructions, not measurements or production fit inputs.
+
 ## Pairing with classical results
 
 Mix results pair with classical results of the whole classical inventory in two

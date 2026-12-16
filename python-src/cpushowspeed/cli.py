@@ -22,6 +22,7 @@ from cpushowspeed.mix.ibm1620_adp import mix_ibm1620_adp
 from cpushowspeed.mix.inventory import mix_inventory
 from cpushowspeed.mix.network_fit import mix_network_fit
 from cpushowspeed.mix.ocr_evidence import mix_evidence
+from cpushowspeed.mix.pdp_adp import mix_pdp7_adp, mix_pdp8e_adp, mix_pdp8s_adp
 from cpushowspeed.research_registry import research
 from cpushowspeed.spec89.cli import spec89
 from cpushowspeed.spec.candidate_review import review_candidates_command
@@ -82,6 +83,9 @@ mix.add_command(mix_bridge)
 mix.add_command(mix_network_fit)
 mix.add_command(mix_ibm1401_adp)
 mix.add_command(mix_ibm1620_adp)
+mix.add_command(mix_pdp8s_adp)
+mix.add_command(mix_pdp8e_adp)
+mix.add_command(mix_pdp7_adp)
 cli.add_command(mix)
 cli.add_command(bench)
 cli.add_command(benchmarks)

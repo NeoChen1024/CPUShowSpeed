@@ -1,0 +1,8 @@
+category,weight,timing_ids,mapping_note,instruction_time_us,weighted_time_us
+Fixed Point Add/Subtract,0.31,pdp7-tad;pdp7-lac;pdp7-opr;pdp7-add,mean of TAD 3.5 us and documented one's-complement subtract sequence 8.75 us,6.125,1.89875
+Fixed Point Multiply,0.013,pdp7-eae-multiply-average,Type 177 EAE average multiply 6.1 us,6.1,0.0793
+Fixed Point Divide,0.006,pdp7-eae-divide-average,Type 177 EAE average divide 9.0 us,9.0,0.054
+Branch,0.35,pdp7-jmp,direct JMP 1.75 us,1.75,0.6124999999999999
+Compare,0.062,pdp7-sad,SAD compare-and-skip direct 3.5 us,3.5,0.217
+Transfer 8 characters,0.205,pdp7-lac;pdp7-dac,eight 8-bit characters packed into four 18-bit words; load/store each word,28.0,5.739999999999999
+Logical,0.054,pdp7-and,"native bitwise AND, direct addressing",3.5,0.189

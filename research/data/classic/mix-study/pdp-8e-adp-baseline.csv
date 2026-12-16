@@ -1,0 +1,8 @@
+category,weight,timing_ids,mapping_note,instruction_time_us,weighted_time_us
+Fixed Point Add/Subtract,0.31,pdp8e-tad;pdp8e-subtract,mean of documented addition 2.6 us and subtraction 5.0 us,3.8,1.178
+Fixed Point Multiply,0.013,pdp8e-multiply-software,software multiply subroutine 256.5 us or less,256.5,3.3345
+Fixed Point Divide,0.006,pdp8e-divide-software,software divide subroutine 342.4 us or less,342.4,2.0544
+Branch,0.35,pdp8e-jmp,direct JMP 1.2 us,1.2,0.42
+Compare,0.062,pdp8e-subtract;pdp8e-opr,subtract sequence + conditional skip,6.2,0.3844
+Transfer 8 characters,0.205,pdp8e-tad;pdp8e-dca,eight 8-bit characters = eight 12-bit words; TAD+DCA per word,41.6,8.528
+Logical,0.054,pdp8e-and,"native bitwise AND, direct addressing",2.6,0.1404
