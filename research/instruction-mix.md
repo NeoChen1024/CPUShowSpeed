@@ -59,13 +59,15 @@ and `0.006 ms` for 1460; formulas also depend on instruction length `L_I`,
 field lengths `L_A`, `L_B`, `L_W`, clear length `L_X`, word marks, indexing and
 recomplement/complement cases.
 
-The extraction is OCR-mediated and pending visual verification against the
-original PDF pages; `fit_eligible=false`. Three source gaps remain before an
-ADP calculation: Move Characters and Edit (`MCE`) has no timing formula in the
-OCR table, Multiply/Divide (`M`/`D`) timing is not captured on p. 23, and the
-"Logic Instructions" section contains branch/compare operations rather than a
-direct bitwise logical instruction, so the ADP Logical category mapping still
-needs an explicit source-checked decision.
+The original Form A24-6447-0 PDF was downloaded locally and its BLAKE3
+(`b9d5a38e2387ff93025bfe8da3c886b227109dbce7fa19c71f829ad13c80f791`) matches
+the DocIR source. All 27 rows were checked against the PDF text layer and
+cross-checked with the DocIR; `fit_eligible=false` remains because the ADP
+calculation is not yet implemented. The PDF confirms that Move Characters and
+Edit (`MCE`, p.7) and Multiply/Divide (`M`/`D`, p.23) have no timing formula on
+those pages, and that the "Logic Instructions" section contains branch/compare
+operations rather than a direct bitwise logical instruction, so the ADP Logical
+category mapping still needs an explicit source-checked decision.
 
 ## Pairing with classical results
 
