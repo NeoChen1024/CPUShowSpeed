@@ -24,19 +24,23 @@ variant/configuration review; no fitted coefficients were changed.
 
 `mix-study/ibm-1401-core-timings.csv` contains the first extracted slice of
 IBM 1401/1460 instruction timing formulas from Form A24-6447-0 (PDF pp. 5–7
-and 23): 27 core arithmetic, branch/compare, data-moving, misc and
-multiply/divide rows with the page-4 symbol key `N = 0.0115 ms` (1401) /
-`0.006 ms` (1460). The original PDF was downloaded to local
+and 23): 52 rows = 27 core arithmetic, branch/compare, data-moving, misc and
+multiply/divide rows plus all 25 CPU-core branch variants on PDF pp.6/23
+(carriage channel, character equal, BWZ word-mark/zone, I/O-check error
+branches, high-low-equal compare, processing-overlap busy and overlap off/on)
+with the page-4 symbol key `N = 0.0115 ms` (1401) / `0.006 ms` (1460). The
+original PDF was downloaded to local
 `data/raw/classic/mix-study/A24-6447-0_1401_1460_Instruction_and_Timing_Summary.pdf`
 with matching BLAKE3 `b9d5a38e2387ff93025bfe8da3c886b227109dbce7fa19c71f829ad13c80f791`
-(the same hash recorded in the Chandra DocIR). All 27 rows were checked
+(the same hash recorded in the Chandra DocIR). All rows were checked
 against the PDF text layer and cross-checked with the DocIR; verification is
 `verified_against_downloaded_pdf_text_layer_and_chandra_docir_2026-12-16`
 and `fit_eligible=false`. The PDF confirms that Move Characters and Edit
 (`MCE`, p.7) and Multiply/Divide (`M`/`D`, p.23) have no timing formula on
 these pages, and that the Logic Instructions section has branch/compare
-instructions but no direct bitwise logical instruction. The core table does
-not yet include every branch variant on PDF pp.6/23.
+instructions but no direct bitwise logical instruction. Optional peripheral
+I/O branch instructions on PDF pp.8–24 are not included in this CPU-core
+table.
 
 `overlap-coverage.csv` and `overlap-audit.json` are compact outputs of
 `cpushowspeed classic parse-sources` (copies of `source-coverage.csv` and

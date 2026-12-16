@@ -51,23 +51,26 @@ only. The PDP 8E row's 1968 date does not overwrite PDP-8/E chronology.
 ### IBM 1401 ADP pilot (in progress)
 
 The first 1950s–1960s ADP pilot extracts the IBM 1401/1460 instruction timing
-formulas from Form A24-6447-0 (Chandra DocIR, PDF pp. 5–7 and 23) into
+formulas from Form A24-6447-0 (PDF and Chandra DocIR, PDF pp. 5–7 and 23) into
 [ibm-1401-core-timings.csv](data/classic/mix-study/ibm-1401-core-timings.csv):
-27 core arithmetic, branch/compare, data-moving, miscellaneous and
-multiply/divide rows. Page 4 defines system cycle `N = 0.0115 ms` for 1401
-and `0.006 ms` for 1460; formulas also depend on instruction length `L_I`,
-field lengths `L_A`, `L_B`, `L_W`, clear length `L_X`, word marks, indexing and
+52 rows comprising 27 core arithmetic, branch/compare, data-moving,
+miscellaneous and multiply/divide rows plus 25 CPU-core branch variants from
+pp.6 and 23. Page 4 defines system cycle `N = 0.0115 ms` for 1401 and
+`0.006 ms` for 1460; formulas also depend on instruction length `L_I`, field
+lengths `L_A`, `L_B`, `L_W`, clear length `L_X`, word marks, indexing and
 recomplement/complement cases.
 
 The original Form A24-6447-0 PDF was downloaded locally and its BLAKE3
 (`b9d5a38e2387ff93025bfe8da3c886b227109dbce7fa19c71f829ad13c80f791`) matches
-the DocIR source. All 27 rows were checked against the PDF text layer and
+the DocIR source. All 52 rows were checked against the PDF text layer and
 cross-checked with the DocIR; `fit_eligible=false` remains because the ADP
 calculation is not yet implemented. The PDF confirms that Move Characters and
 Edit (`MCE`, p.7) and Multiply/Divide (`M`/`D`, p.23) have no timing formula on
 those pages, and that the "Logic Instructions" section contains branch/compare
 operations rather than a direct bitwise logical instruction, so the ADP Logical
-category mapping still needs an explicit source-checked decision.
+category mapping still needs an explicit source-checked decision. Optional
+peripheral I/O branch instructions on PDF pp.8–24 remain outside this CPU-core
+extraction.
 
 ## Pairing with classical results
 
