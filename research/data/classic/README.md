@@ -148,6 +148,16 @@ working hypothesis is that Longbottom's 14.0 omitted a digit from ~114 (our
 113.759), while the Longbottom value remains recorded as secondary evidence.
 No Longbottom source value is overwritten.
 
+`data extract` emits the seven analytic ADP rows in the separate
+`mix:analytic-adp` observation scope. `mix network-fit --include-analytic-adp`
+and `mix fit-classical --include-analytic-adp` include that scope alongside
+`mix:longbottom-cpumix`; the default commands keep the Longbottom-only baseline.
+In the 2026-12-17 sensitivity run, only PDP-8/E (software under
+`resolved_system`; software and KE8-E EAE under `plus_pending_links`) attaches
+to a classical network node; the other five analytic systems have no classical
+node. See [the mix network sensitivity](../../instruction-mix.md#mix-network)
+for the coefficient and holdout changes.
+
 `overlap-coverage.csv` and `overlap-audit.json` are compact outputs of
 `cpushowspeed classic parse-sources` (copies of `source-coverage.csv` and
 `audit.json`). Full records remain in the ignored derived output directory and

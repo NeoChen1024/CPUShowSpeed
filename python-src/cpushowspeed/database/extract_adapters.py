@@ -173,6 +173,55 @@ def richardson_dhrystone():
         )
 
 
+ANALYTIC_ADP_RESULTS = Path("research/data/classic/mix-study/adp-reconstruction-results.csv")
+ANALYTIC_ADP_SYSTEMS = {
+    "IBM 1401": "IBM 1401",
+    "IBM 1410": "IBM 1410",
+    "IBM 1620 Model 2": "IBM 1620 2",
+    "DEC PDP-8/S": "DEC PDP 8S",
+    "DEC PDP-8/E": "DEC PDP 8E",
+    "DEC PDP-8/E KE8-E EAE": "DEC PDP8 EAU",
+    "DEC PDP-7 with Type 177 EAE": "DEC PDP7",
+}
+
+
+def analytic_adp_observations():
+    """Analytic ADP timing reconstructions, kept in their own mix observation scope."""
+    if not ANALYTIC_ADP_RESULTS.exists():
+        return
+    timing_sources = {}
+    for row in read_csv(ANALYTIC_ADP_RESULTS):
+        table = row.get("primary_timing_table", "")
+        timing_path = Path("research/data/classic/mix-study") / table
+        if table and table not in timing_sources and timing_path.exists():
+            source_row = read_csv(timing_path)[0]
+            timing_sources[table] = dict(
+                url=source_row.get("source_url", ""),
+                blake3=source_row.get("source_blake3", ""),
+                locator=f"recomputed from {table}",
+            )
+        value = numeric(row.get("adp_kips"))
+        if not value:
+            continue
+        source = timing_sources.get(table)
+        if not source or not source["url"]:
+            raise ValueError(f"analytic ADP row has no timing source: {row.get('record_id')}")
+        system = ANALYTIC_ADP_SYSTEMS.get(row.get("system", ""), row.get("system", ""))
+        yield observation(
+            "mix:analytic-adp:" + row["record_id"] + ":ADP",
+            "InstructionMix:ADP_KIPS",
+            value,
+            unit="KIPS",
+            track="instruction_mix",
+            mode="reported",
+            system=system,
+            source=source,
+            evidence="analytic_manual_reconstruction",
+            raw=dict(row, analytic_system=row.get("system", ""), canonical_longbottom_system=system),
+            qualification=row.get("include_status", ""),
+        )
+
+
 def records(raw):
     for track in ("rate", "speed"):
         for group in collect_integer(raw, track).values():
@@ -221,3 +270,4 @@ def records(raw):
             raw=row,
             qualification=row["fit_eligible"],
         )
+    yield from analytic_adp_observations()

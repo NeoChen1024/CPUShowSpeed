@@ -12,6 +12,7 @@ from cpushowspeed.database.observation_store import connect, inputs_digest
 from cpushowspeed.research_io import code_hashes, write_csv
 
 MIX_SCOPE = "mix:longbottom-cpumix"
+ANALYTIC_MIX_SCOPE = "mix:analytic-adp"
 SPEC89 = ("SPECint89", "SPECmark89", "SPECfp89")
 SPEC92 = ("SPECint92", "SPECbase_int92", "SPECfp92", "SPECrate_int92", "SPECrate_base_int92")
 SCENARIOS = ("resolved_system", "plus_pending_links")
@@ -119,10 +120,16 @@ def overlap(mixes, db, scope, metrics, kind):
 @click.option("--database", type=click.Path(path_type=Path, dir_okay=False), default=DATABASE, show_default=True)
 @click.option("--output-dir", type=click.Path(path_type=Path), default=Path("data/derived/classic/mix-bridge"), show_default=True)
 @click.option("--research-dir", type=click.Path(path_type=Path), default=RESEARCH, show_default=True)
+@click.option(
+    "--include-analytic-adp",
+    is_flag=True,
+    help="Include analytic ADP timing reconstructions in addition to the Longbottom compilation.",
+)
 @click.option("--bootstrap", type=click.IntRange(min=100), default=2000, show_default=True)
 @click.option("--seed", type=int, default=20260928, show_default=True)
-def mix_bridge(database, output_dir, research_dir, bootstrap, seed):
+def mix_bridge(database, output_dir, research_dir, bootstrap, seed, include_analytic_adp):
     """Fit exploratory mix/classical cohorts over resolved systems; audit SPEC89/SPEC92 overlap without fitting it."""
+    scopes = (MIX_SCOPE, ANALYTIC_MIX_SCOPE) if include_analytic_adp else (MIX_SCOPE,)
     with connect(database) as db:
         mixes = [
             dict(
@@ -133,7 +140,8 @@ def mix_bridge(database, output_dir, research_dir, bootstrap, seed):
                 kips=value,
                 source_url=url,
             )
-            for rid, system, system_id, metric, value, url in observation_rows(db, MIX_SCOPE)
+            for scope in scopes
+            for rid, system, system_id, metric, value, url in observation_rows(db, scope)
         ]
         classical = [r for r in results(db, SCOPES) if r.classical and set(r.classical) <= set(CLASSICAL)]
         links = pending_links(db)

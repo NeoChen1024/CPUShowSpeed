@@ -291,6 +291,27 @@ The timeline uses `plus_pending_links / linear_clock / with_spec89`;
 [anchor comparison](data/classic/mix-network-anchor-comparison.csv) and
 [audit](data/classic/mix-network-audit.json).
 
+**Analytic ADP observation sensitivity (2026-12-17).** `data extract` adds the
+seven rows of [adp-reconstruction-results.csv](data/classic/mix-study/adp-reconstruction-results.csv)
+under the separate `mix:analytic-adp` scope (Longbottom's 360 `mix:longbottom-cpumix`
+observations are unchanged). `mix network-fit --include-analytic-adp` (and
+`mix fit-classical --include-analytic-adp`) optionally includes both scopes;
+the default command still reproduces the existing baseline exactly. Under
+`resolved_system`, only the PDP-8/E software observation attaches to a classical
+network node (19 vs 18 attached ratings); under `plus_pending_links`, both
+PDP-8/E software and KE8-E EAE attach (38 vs 36). The other five analytic
+rows (IBM 1401, IBM 1410, IBM 1620 Model 2, PDP-8/S, PDP-7 Type 177 EAE)
+have no classical node in the current network, so they do not change the
+fitted coefficients. In the timeline configuration
+(`plus_pending_links / linear_clock / with_spec89`), adding the analytic scope
+moves the shared mix exponent from 0.991335 to 0.995704 (+0.44%), the ADP
+intercept from 0.000390739 to 0.000384245 VAXen/KIPS (-1.66%), and the Gibson
+intercept from 0.000768958 to 0.000748774 (-2.62%); the classical-proxy
+model-center P95 falls from 150.67% to 143.83% and the anchor observed-SPEC
+P95 moves from 67.496% to 67.506%. This is a sensitivity result, not a
+production replacement; its outputs remain in local derived storage until
+adopted.
+
 Limitations: every system link is unapproved; the mix coefficients are
 conditional on and correlated with the classical route, so agreement is not
 independent validation; the proxy holdout's large tail is reported, not grounds

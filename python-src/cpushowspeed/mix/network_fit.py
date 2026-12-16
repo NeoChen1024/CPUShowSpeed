@@ -26,7 +26,7 @@ from cpushowspeed.classical.network_model import bootstrap, bridge_log, metric_w
 from cpushowspeed.classical.result_store import BRIDGE_SCOPE, SCOPES, family, results, vax780_anchor
 from cpushowspeed.database.curated_tables import DATABASE
 from cpushowspeed.database.observation_store import connect, inputs_digest
-from cpushowspeed.mix.classical_fit import MIX_SCOPE, observation_rows, pending_links
+from cpushowspeed.mix.classical_fit import ANALYTIC_MIX_SCOPE, MIX_SCOPE, observation_rows, pending_links
 from cpushowspeed.parallel import jobs_option, pmap
 from cpushowspeed.research_io import code_hashes, write_csv
 
@@ -37,22 +37,23 @@ TIMELINE_RUN = dict(links="plus_pending_links", scenario="linear_clock", cohort=
 OUTPUT = DERIVED / "mix-network-fit"
 
 
-def mix_results(db):
+def mix_results(db, scopes=(MIX_SCOPE,)):
     """Every positive mix rating with its resolved system and the source table row it shares with its sibling rating."""
     out = []
-    for rid, system, system_id, metric, value, url in observation_rows(db, MIX_SCOPE):
-        if metric in MIX_METRICS and value > 0:
-            out.append(
-                dict(
-                    result_id=rid,
-                    row_id=rid.rsplit(":", 1)[0],
-                    system=system,
-                    system_id=system_id or "",
-                    metric=metric,
-                    kips=value,
-                    source_url=url,
+    for scope in scopes:
+        for rid, system, system_id, metric, value, url in observation_rows(db, scope):
+            if metric in MIX_METRICS and value > 0:
+                out.append(
+                    dict(
+                        result_id=rid,
+                        row_id=rid.rsplit(":", 1)[0],
+                        system=system,
+                        system_id=system_id or "",
+                        metric=metric,
+                        kips=value,
+                        source_url=url,
+                    )
                 )
-            )
     return out
 
 
@@ -267,14 +268,20 @@ def fit_run(task):
 @click.option("--database", type=click.Path(path_type=Path, dir_okay=False), default=DATABASE, show_default=True)
 @click.option("--output", type=click.Path(path_type=Path), default=OUTPUT, show_default=True)
 @click.option("--research-dir", type=click.Path(path_type=Path), default=RESEARCH, show_default=True)
+@click.option(
+    "--include-analytic-adp",
+    is_flag=True,
+    help="Include analytic ADP timing reconstructions in addition to the Longbottom compilation.",
+)
 @click.option("--bootstrap", "draws", type=click.IntRange(min=100), default=10000, show_default=True)
 @click.option("--seed", type=int, default=20260928, show_default=True)
 @jobs_option
-def mix_network_fit(database, output, research_dir, draws, seed, jobs):
+def mix_network_fit(database, output, research_dir, draws, seed, jobs, include_analytic_adp):
     """Jointly calibrate Gibson/ADP ratings with the classical network to speed-VAXen (SPECint92 = 1)."""
+    scopes = (MIX_SCOPE, ANALYTIC_MIX_SCOPE) if include_analytic_adp else (MIX_SCOPE,)
     with connect(database) as db:
         rows = results(db, SCOPES + (BRIDGE_SCOPE,))
-        mixes = mix_results(db)
+        mixes = mix_results(db, scopes=scopes)
         links = pending_links(db)
         digest = inputs_digest(db)
     edges = speed_edges(bridge_evidence(rows))
@@ -317,6 +324,7 @@ def mix_network_fit(database, output, research_dir, draws, seed, jobs):
         draws=draws,
         seed=seed,
         runs=runs,
+        mix_scopes=list(scopes),
         timeline_run=TIMELINE_RUN,
         fit="classical network (power laws through the VAX-11/780, one exponent per group with each Whetstone precision alone; family/variant/node/model balanced sparse log least squares) with Gibson/ADP sharing the InstructionMix family weight and exponent; mix intercepts free (the 780 has no mix rating)",
         attachment="a rating attaches to every node of its resolved system, or also of needs_review linked systems; nodes sharing a rating form one cluster",
