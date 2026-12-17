@@ -260,9 +260,10 @@ with the Gibson and ADP ratings (KIPS), calibrated in speed-VAXen.
 Without mixes, `resolved_system` reproduces the network coefficients exactly;
 merging pending-linked clusters moves them by at most 0.27%.
 
-Of 360 positive ratings on 184 resolved systems, 18 ratings on 10 systems attach
+Of 367 positive ratings on 184 resolved systems (360 Longbottom compilation
+rows plus seven analytic ADP reconstructions), 19 ratings on 10 systems attach
 under `resolved_system` (CDC 6600/7600, IBM 360/30, 360/50, 370/145, 370/155,
-370/165, ICL 1906A/1906S and PDP-8/E); under `plus_pending_links` 36 ratings
+370/165, ICL 1906A/1906S and PDP-8/E); under `plus_pending_links` 38 ratings
 attach to 17 nodes in 15 clusters. No attached system has a SPEC target, so every
 mix coefficient rests on classical scores alone and there is no observed-SPEC
 holdout.
@@ -272,16 +273,16 @@ lies far outside the data):
 
 | Links | Shared exponent β (CI95) | Gibson at 1,000 KIPS | ADP at 1,000 KIPS |
 | --- | --- | ---: | ---: |
-| `resolved_system` | 0.984 (0.815–1.173) | 0.82 | 0.44 |
-| `plus_pending_links` | 0.991 (0.832–1.143) | 0.72 | 0.37 |
+| `resolved_system` | 0.988 (0.816–1.179) | 0.82 | 0.45 |
+| `plus_pending_links` | 0.996 (0.837–1.148) | 0.73 | 0.37 |
 
 The exponent interval is wide: ten to fifteen clusters span a narrow range of
-ratings. The median rating CI95 spans a factor of 2.9 (Gibson) and 3.3 (ADP);
+ratings. The median rating CI95 spans a factor of 2.87 (Gibson) and 3.27 (ADP);
 ratings far below the attached machines reach about 19–21, an extrapolation of
 three to four orders of magnitude. The whole-cluster holdout compares a mix-only
 prediction with the held-out node's classical prediction (a proxy, not SPEC): the
-model-center P95 is 211.3% (`resolved_system`, 10 clusters) and 150.7%
-(`plus_pending_links`, 15 clusters). Adding the mixes changes the network's
+model-center P95 is 198.6% (`resolved_system`, 10 clusters/models) and 143.8%
+(`plus_pending_links`, 15 clusters/models). Adding the mixes changes the network's
 observed-SPECint92 held-out P95 from 67.9% to 67.7% / 67.5%.
 
 The timeline uses `plus_pending_links / linear_clock / with_spec89`;
@@ -291,26 +292,27 @@ The timeline uses `plus_pending_links / linear_clock / with_spec89`;
 [anchor comparison](data/classic/mix-network-anchor-comparison.csv) and
 [audit](data/classic/mix-network-audit.json).
 
-**Analytic ADP observation sensitivity (2026-12-17).** `data extract` adds the
-seven rows of [adp-reconstruction-results.csv](data/classic/mix-study/adp-reconstruction-results.csv)
+**Analytic ADP integration (2026-12-17).** `data extract` adds the seven rows of
+[adp-reconstruction-results.csv](data/classic/mix-study/adp-reconstruction-results.csv)
 under the separate `mix:analytic-adp` scope (Longbottom's 360 `mix:longbottom-cpumix`
-observations are unchanged). `mix network-fit --include-analytic-adp` (and
-`mix fit-classical --include-analytic-adp`) optionally includes both scopes;
-the default command still reproduces the existing baseline exactly. Under
-`resolved_system`, only the PDP-8/E software observation attaches to a classical
-network node (19 vs 18 attached ratings); under `plus_pending_links`, both
-PDP-8/E software and KE8-E EAE attach (38 vs 36). The other five analytic
-rows (IBM 1401, IBM 1410, IBM 1620 Model 2, PDP-8/S, PDP-7 Type 177 EAE)
-have no classical node in the current network, so they do not change the
-fitted coefficients. In the timeline configuration
-(`plus_pending_links / linear_clock / with_spec89`), adding the analytic scope
-moves the shared mix exponent from 0.991335 to 0.995704 (+0.44%), the ADP
-intercept from 0.000390739 to 0.000384245 VAXen/KIPS (-1.66%), and the Gibson
-intercept from 0.000768958 to 0.000748774 (-2.62%); the classical-proxy
-model-center P95 falls from 150.67% to 143.83% and the anchor observed-SPEC
-P95 moves from 67.496% to 67.506%. This is a sensitivity result, not a
-production replacement; its outputs remain in local derived storage until
-adopted.
+observations are unchanged). Production `mix network-fit` now consumes both
+scopes by default; `mix network-fit --longbottom-only` restores the previous
+Longbottom-only baseline for sensitivity. `mix fit-classical --include-analytic-adp`
+remains opt-in for the separate bridge sensitivity. Under `resolved_system`,
+only the PDP-8/E software observation attaches to a classical network node
+(19 vs 18 attached ratings); under `plus_pending_links`, both PDP-8/E software
+and KE8-E EAE attach (38 vs 36). The other five analytic rows (IBM 1401,
+IBM 1410, IBM 1620 Model 2, PDP-8/S, PDP-7 Type 177 EAE) have no classical
+node in the current network, so they do not change the fitted coefficients.
+In the production timeline configuration
+(`plus_pending_links / linear_clock / with_spec89`), the shared mix exponent
+moves from 0.991335 to 0.995704 (+0.44%), the ADP intercept from 0.000390739
+to 0.000384245 VAXen/KIPS (-1.66%), and the Gibson intercept from 0.000768958
+to 0.000748774 (-2.62%); the classical-proxy model-center P95 falls from
+150.67% to 143.83% and the anchor observed-SPEC P95 moves from 67.496% to
+67.506%. The production calibration files were re-fitted with 10,000 draws,
+and `plot timeline` now reports 102,048 records (367 single mix and 193 combined
+mix estimates).
 
 Limitations: every system link is unapproved; the mix coefficients are
 conditional on and correlated with the classical route, so agreement is not

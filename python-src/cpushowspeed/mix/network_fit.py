@@ -269,16 +269,16 @@ def fit_run(task):
 @click.option("--output", type=click.Path(path_type=Path), default=OUTPUT, show_default=True)
 @click.option("--research-dir", type=click.Path(path_type=Path), default=RESEARCH, show_default=True)
 @click.option(
-    "--include-analytic-adp",
+    "--longbottom-only",
     is_flag=True,
-    help="Include analytic ADP timing reconstructions in addition to the Longbottom compilation.",
+    help="Restrict observations to the Longbottom compilation for sensitivity comparison.",
 )
 @click.option("--bootstrap", "draws", type=click.IntRange(min=100), default=10000, show_default=True)
 @click.option("--seed", type=int, default=20260928, show_default=True)
 @jobs_option
-def mix_network_fit(database, output, research_dir, draws, seed, jobs, include_analytic_adp):
+def mix_network_fit(database, output, research_dir, draws, seed, jobs, longbottom_only):
     """Jointly calibrate Gibson/ADP ratings with the classical network to speed-VAXen (SPECint92 = 1)."""
-    scopes = (MIX_SCOPE, ANALYTIC_MIX_SCOPE) if include_analytic_adp else (MIX_SCOPE,)
+    scopes = (MIX_SCOPE,) if longbottom_only else (MIX_SCOPE, ANALYTIC_MIX_SCOPE)
     with connect(database) as db:
         rows = results(db, SCOPES + (BRIDGE_SCOPE,))
         mixes = mix_results(db, scopes=scopes)

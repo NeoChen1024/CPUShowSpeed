@@ -52,8 +52,10 @@ routes are the **baseline** (`estimate_kind = baseline`); the mix rows are model
 estimates (`mix`, `mix_combined`), correlated with the classical route and never
 counted as extra evidence. On 2026-10-03 this gave 102,034 records: 58,813 SPEC
 rate, 40,248 SPEC speed, 2,239 classical, 188 SPEC89, 360 mix and 186 combined
-mix (58,813 rate and 43,221 speed). The former speed-only and speed + rate
-predictor rows (and their 17,039 joint rows) were removed on 2026-10-03.
+mix (58,813 rate and 43,221 speed). After analytic ADP integration on
+2026-12-17 it gives 102,048 records, with 367 mix and 193 combined-mix rows.
+The former speed-only and speed + rate predictor rows (and their 17,039 joint
+rows) were removed on 2026-10-03.
 
 ## Static website export
 
